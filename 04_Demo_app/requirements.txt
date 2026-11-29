@@ -1,0 +1,6 @@
+# Tested with: Python 3.12, torch 2.15, gradio 6.32, opencv-python-headless 5.1, numpy 2.x, pillow 13
+torch>=2.2
+numpy>=1.26
+opencv-python-headless>=4.8
+pillow>=10.0
+gradio>=6.0,<7
