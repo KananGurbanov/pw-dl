@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+# Original photos are large; keep them on Google Drive, not in git
+data/raw/
+01_Dataset/raw/
+.gradio/
