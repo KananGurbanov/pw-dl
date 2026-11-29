@@ -43,9 +43,13 @@ def _ink_map(rgb):
     notes and blue ink on green paper both show up strongly.
     """
     img = rgb.astype(np.float32)
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
-    paper = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel)
-    paper = cv2.GaussianBlur(paper, (0, 0), 3)
+    h, w = img.shape[:2]
+    # Estimate the paper at 1/4 resolution with a ~100 px (full-res) kernel: much wider than any pen or
+    # marker stroke (and stroke crossings), but still small compared with lighting gradients.
+    low = cv2.resize(img, (max(1, w // 4), max(1, h // 4)), interpolation=cv2.INTER_AREA)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))
+    low = cv2.morphologyEx(low, cv2.MORPH_CLOSE, kernel, borderType=cv2.BORDER_REPLICATE)
+    paper = cv2.resize(cv2.GaussianBlur(low, (0, 0), 2), (w, h), interpolation=cv2.INTER_LINEAR)
     ink = np.clip(1.0 - img / np.maximum(paper, 1.0), 0, 1).max(axis=2)
     # Very dark "paper" (table, shadow outside the sheet) gives noisy ratios: ignore it.
     paper_brightness = paper.max(axis=2)
@@ -124,9 +128,16 @@ def preprocess(rgb, return_debug=False):
     padded = np.pad(keep, side_m)
     crop = padded[top + side_m: top + 2 * side_m, left + side_m: left + 2 * side_m]
 
-    # Stroke-width normalisation: thicken so strokes stay >= ~1 px after downscaling to 32x32.
-    k = max(1, int(round(side_m / 40)))
-    crop = cv2.dilate(crop, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    # Stroke-width normalisation: thin pen strokes are thickened to ~1.5 output pixels so they survive
+    # the downscale to 32x32; strokes that are already thick (markers, sketchpad) are left alone.
+    # Stroke width estimate for a line drawing: width ~= 2 * area / perimeter.
+    contours, _ = cv2.findContours(crop.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+    perimeter = sum(cv2.arcLength(c, True) for c in contours)
+    stroke = 2 * crop.sum() / max(perimeter, 1.0)
+    target = 1.5 * side_m / IMG_SIZE
+    k = int(round(target - stroke))
+    if k >= 2:
+        crop = cv2.dilate(crop, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
     out = cv2.resize(crop, (IMG_SIZE, IMG_SIZE), interpolation=cv2.INTER_AREA)
     out = (out / max(out.max(), 1e-6) * 255).round().astype(np.uint8)
 
