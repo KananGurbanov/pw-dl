@@ -3,8 +3,12 @@
 Sections that need human judgement are marked  > **TODO** ...  (capture details, qualitative error
 explanations, individual contributions). Figures are referenced as ../03_Results/... (the submission layout).
 The PDF is rendered with headless Chrome/Chromium if available.
+A report.md you have edited by hand is never overwritten (new numbers go to report_generated.md);
+after editing, re-render with:  python step8_make_report.py --pdf-only
 """
+import argparse
 import csv
+import hashlib
 import json
 import re
 import shutil
@@ -271,9 +275,18 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     md = "\n".join(L)
-    (OUT / "report.md").write_text(md)
-    print(f"Wrote {OUT / 'report.md'}")
-    render_pdf(md)
+    report, stamp = OUT / "report.md", OUT / ".report_generated.md5"
+    edited = report.exists() and (not stamp.exists() or
+                                  hashlib.md5(report.read_bytes()).hexdigest() != stamp.read_text().strip())
+    if edited:   # never overwrite text we wrote by hand
+        (OUT / "report_generated.md").write_text(md)
+        print(f"report.md was edited by hand - NOT overwritten. New numbers are in {OUT / 'report_generated.md'}; "
+              "merge them, then run: python step8_make_report.py --pdf-only")
+    else:
+        report.write_text(md)
+        stamp.write_text(hashlib.md5(report.read_bytes()).hexdigest())
+        print(f"Wrote {report}")
+    render_pdf(report.read_text())
 
 
 def render_pdf(md):
@@ -304,4 +317,9 @@ def render_pdf(md):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pdf-only", action="store_true", help="only re-render report.pdf from the (edited) report.md")
+    if ap.parse_args().pdf_only:
+        render_pdf((OUT / "report.md").read_text())
+    else:
+        sys.exit(main())

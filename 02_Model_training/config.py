@@ -50,6 +50,15 @@ SYNTH_CFG = dict(
 )
 
 
+# SHAPES_QUICK=1 is used ONLY by tools/selftest.sh --quick to check that the code runs (tiny epochs, no filter).
+# Never set it for the real experiment.
+if os.environ.get("SHAPES_QUICK") == "1":
+    SEEDS = [42, 43]
+    CLS_CFG["epochs"] = 3
+    CVAE_CFG.update(epochs=5, kl_warmup_epochs=2)
+    SYNTH_CFG["min_confidence"] = 0.0
+
+
 def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)

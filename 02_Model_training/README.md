@@ -29,10 +29,12 @@ Shared code: `common.py` (the one preprocessing function + `ShapeCNN` + `CVAE`; 
 
 ## Google Colab (T4)
 
-```python
-from google.colab import drive; drive.mount('/content/drive')
-%cd /content/drive/MyDrive/<our-folder>
-!pip install -q -r 02_Model_training/requirements.txt
-!bash run_all.sh
-```
+Open `colab_run.ipynb` in Colab (Runtime -> T4 GPU), set `PROJECT` to the project folder on Drive, run the cells.
+It installs the requirements, optionally runs the 2-minute self-test, runs step 1 (stop and write `data/exclusions.csv`),
+then `run_all.sh`, shows the key figures and launches the app with a public link.
 On a CPU laptop the whole pipeline takes about 10-15 minutes; on a T4 it is faster.
+
+## Testing the code without real photos
+
+`bash ../tools/selftest.sh --quick` generates FAKE shape photos in a temporary folder, runs the whole pipeline there
+(tiny epochs) and checks the app. Without `--quick` it uses the real settings. Fake results are meaningless.
