@@ -5,3 +5,4 @@ __pycache__/
 data/raw/
 01_Dataset/raw/
 .gradio/
+.playwright-mcp/

@@ -1,4 +1,4 @@
-"""Step 4 / Step 7: train the shape classifier.
+"""Step 4 (Run A) and the Run B step: train the shape classifier.
 
   python step4_train_classifier.py --run A     # real training images only (baseline)
   python step4_train_classifier.py --run B     # real + accepted cVAE images

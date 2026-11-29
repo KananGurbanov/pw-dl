@@ -1,4 +1,4 @@
-"""Step 8: final evaluation on the untouched REAL test split (the only script that loads 'test').
+"""Step 7: final evaluation on the untouched REAL test split (the only script that loads 'test').
 
 Main comparison: Run A vs Run B with the primary seed (the models used in the app).
 Robustness check: the same metrics for every seed in SEEDS, with mean +- std and paired differences.
