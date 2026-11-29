@@ -52,6 +52,20 @@ def main():
         image_grid([processed[i] for i in order], [names[i][-12:] for i in order], ncols=14,
                    path=OUT / f"all_processed_{c}.png", suptitle=f"All processed '{c}' images ({len(processed)})",
                    cell=0.95, title_size=5)
+    # compact version for the report: first example of each class, one column per class
+    fig2, ax2 = plt.subplots(3, len(CLASSES), figsize=(2.6 * len(CLASSES), 7))
+    for ci in range(len(CLASSES)):
+        for r in range(3):
+            ims = axes[ci * PER_CLASS, r].get_images()
+            if ims:
+                ax2[r, ci].imshow(ims[0].get_array(), cmap="gray")
+            ax2[r, ci].axis("off")
+        ax2[0, ci].set_title(CLASSES[ci], fontsize=11)
+    for r, lab in enumerate(["photo", "ink mask + box", "32x32 input"]):
+        ax2[r, 0].text(-0.08, 0.5, lab, transform=ax2[r, 0].transAxes, rotation=90, ha="right", va="center", fontsize=10)
+    fig2.tight_layout()
+    fig2.savefig(OUT / "before_after_compact.png", dpi=110)
+    plt.close(fig2)
     fig.suptitle("Preprocessing: before -> after", fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, 0.985))
     fig.savefig(OUT / "before_after_grid.png", dpi=110)

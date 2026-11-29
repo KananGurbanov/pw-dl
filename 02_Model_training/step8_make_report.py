@@ -35,14 +35,14 @@ def verdict(m):
     n = s["b_better"] + s["equal"] + s["a_better"]
     p = m["mcnemar"]["p_value"]
     if abs(acc["mean"]) < one:
-        return ("**no measurable effect**", f"the mean paired accuracy difference over {n} seeds "
+        return ("had **no measurable effect**", f"the mean paired accuracy difference over {n} seeds "
                 f"({100 * acc['mean']:+.1f} points) is smaller than one test image ({100 * one:.1f} points)")
     direction = "helped" if s["mean"] > 0 else "hurt"
     consistent = (s["b_better"] if direction == "helped" else s["a_better"]) >= max(1, n - 1)
     if p < 0.05 and consistent:
         return (f"**{direction}**", f"the difference is consistent across seeds "
                 f"(B better in {s['b_better']}/{n}) and significant for the primary seed (McNemar p = {p:.3f})")
-    return (f"**a small difference that is not reliable** (direction: {direction})",
+    return (f"made **a small difference that is not reliable** (direction: {direction})",
             f"B was better in {s['b_better']}/{n} seeds, A in {s['a_better']}/{n}, and the McNemar test for the "
             f"primary seed gives p = {p:.3f}")
 
@@ -111,6 +111,8 @@ def main():
       "(Laplacian variance inside the drawing's box below 35% of the session median), near-duplicates (similar whole-photo "
       "hash **and** near-identical 32x32 crop), several separate marks, and drawings cut off by the photo edge. We reviewed "
       f"the candidates by eye and excluded **{len(excl)}** image(s)" + (":" if excl_reasons else "."))
+    if excl_reasons:
+        w("")
     for r in excl_reasons:
         w(f"- `{r['filename']}`: {r.get('reason', '')}")
     w("")
@@ -138,9 +140,9 @@ def main():
       "coloured ink and uneven light) -> Otsu threshold with a floor (shape white, background black) -> remove specks and "
       "marks touching the photo edge -> bounding box + 10% margin -> pad to a square (no stretching) -> thin strokes "
       "thickened to ~1.5 output pixels -> resize to 32x32. "
-      f"See `{R}/preprocessing/before_after_grid.png`.")
+      f"More examples: `{R}/preprocessing/before_after_grid.png` and `all_processed_<class>.png`.")
     w("")
-    w(f"![preprocessing]({R}/preprocessing/before_after_grid.png)")
+    w(f"![preprocessing]({R}/preprocessing/before_after_compact.png)")
     w("")
     w("## 3. Method")
     w("")
