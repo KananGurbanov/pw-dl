@@ -11,6 +11,13 @@ import torch
 import torch.nn as nn
 from PIL import Image, ImageOps
 
+try:  # optional: lets PIL open iPhone HEIC/HEIF photos
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    HEIC_SUPPORTED = True
+except ImportError:
+    HEIC_SUPPORTED = False
+
 CLASSES = ["circle", "square", "triangle", "star"]
 IMG_SIZE = 32
 WORK_SIZE = 512        # long side used internally before cropping

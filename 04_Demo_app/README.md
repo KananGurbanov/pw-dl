@@ -20,7 +20,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open http://127.0.0.1:7860. On Colab use `demo.launch(share=True)` (edit the last line) to get a public link.
+Open http://127.0.0.1:7860. On Colab run `python app.py --share` to get a public link.
 
 ## Files
 
@@ -38,7 +38,7 @@ Open http://127.0.0.1:7860. On Colab use `demo.launch(share=True)` (edit the las
 
 - Use dark pen on plain light paper, one shape per photo, the shape fully inside the picture.
 - **Draw tab:** click the brush icon on the left of the canvas first, then draw.
-- Accepted files: .jpg, .jpeg, .png, .bmp, .webp, up to 25 MB. Unreadable files, empty canvases, photos with no
+- Accepted files: .jpg, .jpeg, .png, .bmp, .webp (and iPhone .heic via pillow-heif), up to 25 MB. Unreadable files, empty canvases, photos with no
   drawing, or photos that are mostly dark give a clear error message instead of a prediction.
 - Warnings are shown when both models are unsure (< 60%), when the models disagree, when several separate marks are
   found, or when the drawing touches the image edge.

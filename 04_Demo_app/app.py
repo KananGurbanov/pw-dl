@@ -15,12 +15,12 @@ import numpy as np
 import torch
 from PIL import Image, UnidentifiedImageError
 
-from common import CLASSES, CVAE, PreprocessError, ShapeCNN, load_rgb, preprocess, to_tensor
+from common import CLASSES, CVAE, HEIC_SUPPORTED, PreprocessError, ShapeCNN, load_rgb, preprocess, to_tensor
 
 HERE = Path(__file__).resolve().parent
 WEIGHTS = HERE / "weights"
 EXAMPLES = HERE / "example_images"
-ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"} | ({".heic", ".heif"} if HEIC_SUPPORTED else set())
 MAX_MB = 25
 LOW_CONF = 0.60
 GALLERY_MIN_CONF = 0.90   # same threshold used to filter the synthetic training images
@@ -176,4 +176,5 @@ with gr.Blocks(title="Hand-drawn shape recognition") as demo:
         demo.load(make_gallery, [g_cls, g_n, g_valid, g_seed], gallery)
 
 if __name__ == "__main__":
-    demo.launch(max_file_size=f"{MAX_MB}mb")
+    import sys
+    demo.launch(max_file_size=f"{MAX_MB}mb", share="--share" in sys.argv)   # --share: public link (e.g. on Colab)

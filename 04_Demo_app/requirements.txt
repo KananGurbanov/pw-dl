@@ -4,3 +4,4 @@ numpy>=1.26
 opencv-python-headless>=4.8
 pillow>=10.0
 gradio>=6.0,<7
+pillow-heif>=0.16   # iPhone HEIC uploads
