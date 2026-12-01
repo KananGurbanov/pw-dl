@@ -2,6 +2,8 @@
 
 Kanan & Sakina - Introduction to Deep Learning course project.
 
+**New here? Read [`START_HERE.md`](START_HERE.md) first** (what the project is, what is left to do, how to draw).
+
 | folder | contents |
 |---|---|
 | `01_Dataset/` | original photos, split manifest, class counts, dataset-check output, capture plan + notes |
