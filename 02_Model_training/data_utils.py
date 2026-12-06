@@ -1,5 +1,6 @@
 """Loading processed 32x32 images and training-only augmentation."""
 import csv
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,7 @@ from torch.utils.data import Dataset
 from torchvision.transforms import v2
 
 from common import CLASSES
-from config import PROCESSED, SYNTHETIC, MANIFEST
+from config import MANIFEST, PROCESSED, SYNTH_REVIEW, SYNTHETIC
 
 
 def read_manifest():
@@ -33,10 +34,21 @@ def load_split(split):
 
 
 def load_synthetic():
-    """Accepted cVAE samples from data/synthetic/<class>/*.png."""
+    """Accepted cVAE samples from data/synthetic/<class>/*.png, minus the ones rejected by eye in
+    data/synthetic_manual_reject.csv (filename,md5,reason). The md5 makes sure the review matches the current
+    images: if the cVAE is retrained and the samples change, loading stops until the grid is reviewed again."""
+    rejected = {}
+    if SYNTH_REVIEW.exists():
+        with open(SYNTH_REVIEW, newline="") as f:
+            rejected = {r["filename"]: r["md5"] for r in csv.DictReader(f)}
     paths, labels = [], []
     for c, name in enumerate(CLASSES):
         files = sorted((SYNTHETIC / name).glob("*.png"))
+        for fp in files:
+            if fp.name in rejected and hashlib.md5(fp.read_bytes()).hexdigest() != rejected[fp.name]:
+                raise RuntimeError(f"{SYNTH_REVIEW.name} does not match {fp} (the synthetic images changed). "
+                                   "Review the new accepted grid and rewrite the file.")
+        files = [fp for fp in files if fp.name not in rejected]
         paths += files
         labels += [c] * len(files)
     if not paths:

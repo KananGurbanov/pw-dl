@@ -1,0 +1,19 @@
+{
+  "model": "CVAE (common.py)",
+  "config": {
+    "epochs": 400,
+    "batch_size": 32,
+    "lr": 0.001,
+    "z_dim": 16,
+    "beta": 1.0,
+    "kl_warmup_epochs": 50,
+    "augment": true
+  },
+  "n_params": 440225,
+  "trained_on": "real train split only",
+  "final_loss": {
+    "total": 193.5953650841346,
+    "recon": 166.71987915039062,
+    "kl": 26.875484466552734
+  }
+}

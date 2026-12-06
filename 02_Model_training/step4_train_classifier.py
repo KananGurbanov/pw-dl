@@ -25,8 +25,9 @@ from sklearn.metrics import f1_score
 from torch.utils.data import DataLoader
 
 from common import CLASSES, ShapeCNN
-from config import CLS_CFG, RESULTS, SEED, SEEDS, SYNTH_CFG, WEIGHTS, device, set_seed
+from config import CLS_CFG, RESULTS, SEED, SEEDS, SYNTH_CFG, SYNTHETIC, WEIGHTS, device, set_seed
 from data_utils import AugDataset, load_split, load_synthetic
+from viz import class_rows
 
 PRIMARY_NAME = {"A": "baseline.pt", "B": "augmented.pt"}
 
@@ -90,6 +91,14 @@ def main():
         Xs, ys, _ = load_synthetic()
         data_info["train_synthetic_per_class"] = {c: int((ys == i).sum()) for i, c in enumerate(CLASSES)}
         data_info["synthetic_settings"] = SYNTH_CFG
+        auto_acc = {c: len(list((SYNTHETIC / c).glob("*.png"))) for c in CLASSES}
+        data_info["synthetic_auto_accepted_per_class"] = auto_acc
+        data_info["synthetic_rejected_by_eye_per_class"] = {
+            c: auto_acc[c] - data_info["train_synthetic_per_class"][c] for c in CLASSES}
+        (RESULTS / "cvae").mkdir(parents=True, exist_ok=True)
+        class_rows({c: [Xs[i, 0].numpy() for i in np.where(ys.numpy() == k)[0]] for k, c in enumerate(CLASSES)},
+                   RESULTS / "cvae" / "used_in_runB_grid.png",
+                   "Synthetic images used in Run B (after the confidence filter and review by eye)")
         Xtr, ytr = torch.cat([Xtr, Xs]), torch.cat([ytr, ys])
     else:
         data_info["train_synthetic_per_class"] = {c: 0 for c in CLASSES}

@@ -1,0 +1,6 @@
+class,train,val,test,excluded,total_used
+circle,28,6,6,0,40
+square,25,5,6,0,36
+triangle,25,5,6,1,36
+star,26,6,5,0,37
+total,104,22,23,1,149

@@ -76,6 +76,7 @@ def main():
     A, B = m["A"], m["B"]
     n_real = cfgB["data"]["train_real_per_class"]
     n_syn = cfgB["data"]["train_synthetic_per_class"]
+    by_eye = cfgB["data"].get("synthetic_rejected_by_eye_per_class", {})
     v_word, v_why = verdict(m)
     ss = m["seed_stats"]
 
@@ -95,9 +96,10 @@ def main():
     w("")
     w("## 2. Data design")
     w("")
-    w(f"**Collection.** We photographed **{n_total} original drawings** (limit 400) in {len(sessions)} capture sessions "
-      f"({', '.join(sessions)}). Every image shows exactly one shape and is labelled by its folder; the filename prefix "
-      "`sX_` records the session.")
+    w(f"**Collection.** We photographed **{n_total} original drawings** (limit 400) "
+      + (f"in a single capture session ({sessions[0]}). " if len(sessions) == 1 else
+         f"in {len(sessions)} capture sessions ({', '.join(sessions)}). ")
+      + "Every image shows exactly one shape and is labelled by its folder; the filename prefix `sX_` records the session.")
     w("")
     w("> **TODO (us):** describe each session in one line: paper (white / sticky notes), pens/markers, lighting, phone, "
       "who drew, and how much size/rotation/stroke variation we used.")
@@ -121,14 +123,22 @@ def main():
         w(f"- `{r['filename']}`: {r.get('reason', '')}")
     w("")
     fr = split["fractions"]
-    w(f"**Split (before any augmentation or generation).** Target {'/'.join(str(int(100 * t)) for t in SPLIT['target'])}. "
-      "To prevent leakage we never split by random image. "
-      + ("Whole capture sessions go to one split, so test drawings come from a session (paper, pen, lighting) the models never saw. "
-         if split["mode"] == "session" else
-         "With only a few sessions a whole-session split could not get close to 70/15/15, so each (session, class) group - one "
-         "batch of drawings - goes to exactly one split. A drawing and its capture batch never appear in two splits, but "
-         "the same session can contribute other classes to another split. ")
-      + f"The split chosen by exhaustive search is {fr[0]:.0%} / {fr[1]:.0%} / {fr[2]:.0%}:")
+    if split["mode"] == "image":
+        w(f"**Split (before any augmentation or generation).** Target {'/'.join(str(int(100 * t)) for t in SPLIT['target'])}. "
+          "All drawings were made in one session, so keeping sessions apart (as the assignment suggests where feasible) "
+          "was not possible. Instead we split **by drawing**: every image is a different physical drawing, exact and "
+          "near-duplicates were checked and excluded first, and the remaining drawings were split per class at random "
+          f"with a fixed seed ({split.get('seed')}), which keeps the classes balanced. No drawing appears in two splits. "
+          f"Resulting split: {fr[0]:.0%} / {fr[1]:.0%} / {fr[2]:.0%}:")
+    else:
+        w(f"**Split (before any augmentation or generation).** Target {'/'.join(str(int(100 * t)) for t in SPLIT['target'])}. "
+        "To prevent leakage we never split by random image. "
+        + ("Whole capture sessions go to one split, so test drawings come from a session (paper, pen, lighting) the models never saw. "
+           if split["mode"] == "session" else
+           "With only a few sessions a whole-session split could not get close to 70/15/15, so each (session, class) group - one "
+           "batch of drawings - goes to exactly one split. A drawing and its capture batch never appear in two splits, but "
+           "the same session can contribute other classes to another split. ")
+        + f"The split chosen by exhaustive search is {fr[0]:.0%} / {fr[1]:.0%} / {fr[2]:.0%}:")
     w("")
     w("| class | train | val | test |")
     w("|---|---|---|---|")
@@ -136,8 +146,9 @@ def main():
         k = split["counts"][c]
         w(f"| {c} | {k['train']} | {k['val']} | {k['test']} |")
     w("")
-    w("Assignment: " + "; ".join(f"**{sp}**: " + ", ".join(sorted(g for g, s in split["assignment"].items() if s == sp))
-                                 for sp in ["train", "val", "test"]) + ".")
+    if "assignment" in split:
+        w("Assignment: " + "; ".join(f"**{sp}**: " + ", ".join(sorted(g for g, s in split["assignment"].items() if s == sp))
+                                   for sp in ["train", "val", "test"]) + ".")
     w("")
     w("**Preprocessing (one shared function for training and the app, `common.preprocess`).** Ink map (per-channel "
       "darkness relative to a paper colour estimated by a large morphological closing - robust to coloured sticky notes, "
@@ -176,23 +187,30 @@ def main():
     w(f"**Synthetic data.** For each class we sampled z ~ N(0, I) and accepted a sample only if (1) it is not empty, "
       f"(2) the real-only baseline (Run A, seed {SEED}) predicts the intended class with p >= {SYNTH_CFG['min_confidence']}, "
       f"and (3) it is not a near-copy of a training image (mean abs. difference > {SYNTH_CFG['near_copy_mad']}). "
-      f"We added {SYNTH_CFG['ratio']:g} synthetic image per real training image:")
+      f"We aimed for {SYNTH_CFG['ratio']:g} synthetic image per real training image (at most "
+      f"{SYNTH_CFG['max_candidates_factor']}x as many candidates as needed):")
     w("")
-    w("| class | real train | candidates | accepted (used) | acceptance | rejected: wrong class / low conf. / empty / copy |")
-    w("|---|---|---|---|---|---|")
+    w("| class | real train | candidates | auto-accepted | acceptance | rejected: wrong class / low conf. / empty / copy | removed by eye | **used** |")
+    w("|---|---|---|---|---|---|---|---|")
     for c in CLASSES:
         s = synth["per_class"][c]
         r = s["rejected"]
         w(f"| {c} | {s['real_train']} | {s['candidates']} | {s['accepted']} | {pct(s['acceptance_rate'])} | "
-          f"{r['wrong_class']} / {r['low_confidence']} / {r['empty']} / {r['near_copy']} |")
+          f"{r['wrong_class']} / {r['low_confidence']} / {r['empty']} / {r['near_copy']} | {by_eye.get(c, 0)} | {n_syn[c]} |")
     t = synth["total"]
-    w(f"| **total** | {t['real_train']} | {t['candidates']} | {t['accepted']} | {pct(t['accepted'] / max(1, t['candidates']))} | |")
+    w(f"| **total** | {t['real_train']} | {t['candidates']} | {t['accepted']} | {pct(t['accepted'] / max(1, t['candidates']))} | "
+      f"| {sum(by_eye.values())} | {sum(n_syn.values())} |")
+    w("")
+    w("**Review by eye.** The confidence filter alone was not enough: Run A gives high 'star' confidence to many "
+      "messy blobs, and most auto-accepted 'triangles' are open V-shaped strokes. As the assignment asks, we inspected "
+      "every auto-accepted sample and removed the ones a person would not recognise as their class "
+      f"(`data/synthetic_manual_reject.csv`, one reason per image; grid of what was used: `{R}/cvae/used_in_runB_grid.png`).")
     w("")
     w(f"Run A trains on {sum(n_real.values())} real images; Run B on the same {sum(n_real.values())} real + "
       f"{sum(n_syn.values())} synthetic images. Nothing else changes. "
       f"See `{R}/cvae/accepted_grid.png` and `{R}/cvae/rejected_grid.png`.")
     w("")
-    w(f"![accepted]({R}/cvae/accepted_grid.png)")
+    w(f"![used in Run B]({R}/cvae/used_in_runB_grid.png)")
     w("")
     w("## 4. Results (real test set)")
     w("")
@@ -232,9 +250,32 @@ def main():
     w("")
     w(f"Run A makes {m['n_errors']['A']} error(s), Run B {m['n_errors']['B']}. Most frequent confusions (true -> predicted): "
       f"A: {top_confusions(A['confusion'])}; B: {top_confusions(B['confusion'])}. "
-      f"Figures: `{R}/evaluation/errors_A.png`, `errors_B.png`, `disagreements.png`, `correct_examples.png` "
-      "(each shows the photo, the 32x32 model input and both predictions).")
+      "Figures: " + ", ".join(f"`{R}/evaluation/{f}`" for f in ["errors_A.png", "errors_B.png", "disagreements.png",
+                                                                   "correct_examples.png"]
+                              if (RESULTS / "evaluation" / f).exists())
+      + " (each shows the photo, the 32x32 model input and both predictions).")
     w("")
+    se = m.get("seed_errors", [])
+    if se:
+        w(f"Across all {len(SEEDS)} seeds of both runs ({2 * len(SEEDS)} models) there are {len(se)} test mistakes: "
+          + "; ".join(f"Run {e['run']} seed {e['seed']}: `{e['file']}` {e['true']} -> {e['pred']} ({e['conf']:.2f})" for e in se)
+          + f" (`{R}/evaluation/errors_all_seeds.png`).")
+        w("")
+        w(f"![errors all seeds]({R}/evaluation/errors_all_seeds.png)")
+        w("")
+    st = m.get("stress_rotation", [])
+    if st:
+        w("**Stress test (analysis only, not used for any decision).** Because the test set has very few errors, we "
+          "rotated every test photo by angles larger than the training augmentation (+-15 deg) and preprocessed it again, "
+          "as if the paper were turned:")
+        w("")
+        w("| rotation | " + " | ".join(f"{r['angle']} deg" for r in st) + " |")
+        w("|---" * (len(st) + 1) + "|")
+        for run in "AB":
+            w(f"| Run {run} | " + " | ".join(f"{r[f'{run}_accuracy']:.0%}" for r in st) + " |")
+        w("")
+        w(f"![stress]({R}/evaluation/stress_rotation.png)")
+        w("")
     w("> **TODO (after looking at the error sheets):** for at least five examples, say why the model likely failed "
       "(e.g. open/overlapping strokes, rounded square corners, shadow or paper edge in the crop, very thin or faint pen, "
       "unusual proportions) and how to make it more robust (more varied drawings, better thresholding, test-time checks).")
@@ -255,8 +296,13 @@ def main():
     w("## 7. Limitations")
     w("")
     w(f"- Small test set ({m['test_size']} images): per-class scores move by several points per image.")
-    w(f"- Split mode `{split['mode']}`" + ("" if split["mode"] == "session" else
-      ": sessions are shared between splits for different classes, so pen/paper/lighting styles can leak across splits") + ".")
+    if split["mode"] == "image":
+        w("- All drawings come from one session (same pens, paper and lighting in train and test), so the test score "
+          "measures recognition of new drawings, not robustness to new capture conditions. New photos taken elsewhere "
+          "(e.g. the instructor's) may be harder.")
+    else:
+        w(f"- Split mode `{split['mode']}`" + ("" if split["mode"] == "session" else
+          ": sessions are shared between splits for different classes, so pen/paper/lighting styles can leak across splits") + ".")
     w("- The synthetic filter uses Run A, so Run B's extra data depends on the baseline (documented, applied before any test evaluation).")
     w("- Fixed 32x32 input loses detail; a strongly perspective-distorted photo or a shape with extra marks may be preprocessed badly.")
     w("- Only four classes; anything else (e.g. a heart) is forced into one of them - the app warns when confidence is low.")

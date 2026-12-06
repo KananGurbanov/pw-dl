@@ -1,0 +1,46 @@
+filename,md5,reason
+synth_circle_0005.png,145e378fc4f0563d94645b698738df87,"open, broken ring"
+synth_circle_0010.png,2eb9855e62cfc7e499d87f6372af02d0,"rounded square, ambiguous with square"
+synth_circle_0011.png,0a033a6147e2f145ddc108607832e51e,broken ring
+synth_circle_0012.png,0416d6c8dc7950d4d65da52df04e08d4,"open, broken ring"
+synth_circle_0013.png,6241d9da16528ba8ef3bc5a39624847e,irregular kidney shape
+synth_circle_0017.png,d00a82ddf179a6c1201a24ed6db87710,"angular polygon, ambiguous with square"
+synth_circle_0024.png,8de3308802974a4bd42dc74a31bde185,"open, broken ring"
+synth_square_0001.png,ad591e19d3275047113e9cafaa4e5a5d,pinched hourglass shape
+synth_square_0003.png,ca0d2b913e18cdef88d771cf538cae12,open C shape
+synth_square_0005.png,fbce58e9ea023d92ca14ddddbe4cb96a,"open, missing side"
+synth_square_0006.png,f264345da877e5ae6fff62189fa1bc31,"open corner, missing side"
+synth_square_0007.png,8a8d340dcc3a5a18ba2761250922f4bd,broken outline
+synth_square_0008.png,39e8408f88b6a75b26e6aedbcac24ed6,curled open shape
+synth_square_0012.png,a83510b834629b298615d6844907e121,broken outline
+synth_square_0014.png,53be742b6be73c7cc49c2591730eb3a7,"blob, no clear outline"
+synth_square_0015.png,963f712dc37da7c3ed178b84cacd77bf,broken irregular outline
+synth_square_0016.png,649f5ba1a5fe0032f494d2c4cd3d358b,broken outline
+synth_square_0017.png,c4caf26aa114fde6a9b28e7ed9a87c16,broken irregular outline
+synth_square_0019.png,fca58445d79bef304dd5ad5dbf4d65bc,"wedge shape, not a square"
+synth_square_0023.png,d4b448e106a3b8316eef25f6adc96bc4,broken outline
+synth_triangle_0000.png,68cb69fe7c4a01ece6c8beaf6afb05be,irregular quadrilateral
+synth_triangle_0001.png,7796c1addbede4927862224b131c0b44,open < stroke
+synth_triangle_0002.png,4bf55ab4a429e8b3bcbdf4414f8b4c76,open curve
+synth_triangle_0003.png,b74609cc46442c657233396c53b18b43,open stroke
+synth_triangle_0004.png,9d1331eedba188fca91c1cc301bb53f7,faint broken strokes
+synth_triangle_0005.png,01e0890f08d9954e402edb1cc82ed3af,open V stroke
+synth_triangle_0006.png,55281c1c653b75abef3da73cb3377848,open V stroke
+synth_triangle_0008.png,9672288e389c0b499620f717ca4e918a,open curved stroke
+synth_star_0000.png,97902e4763afae2603274997b9058af3,"blob, no star points"
+synth_star_0001.png,53665aa55637c25beaf01ec306f8dab3,rounded loop
+synth_star_0002.png,04334c184fb9dc5b928b4fee08cbe02e,rounded loop
+synth_star_0003.png,295b320408ab1a410602ef0b6a6c4589,blob/square
+synth_star_0008.png,c6255d58078e970818f59ed20d21465c,blob/square
+synth_star_0009.png,960498e0e9ce7dd2d14f162b38f8348b,blob
+synth_star_0010.png,6c28cac744cf6e86f5302a497434a296,blob
+synth_star_0011.png,dcb6d065810c491ca210dcf3ad095509,square-like outline
+synth_star_0012.png,62539dc4de6a0f0b6f4edb32302b097d,blob
+synth_star_0014.png,684050c33c96c0be3db31ba2c15fe330,"loop, no star points"
+synth_star_0015.png,9efe443008affec8464a6d0d1d688d05,loop
+synth_star_0016.png,115391d1d1aec8f3a69b07fbc75e18f4,square-like loop
+synth_star_0019.png,0416ad181626f08bd872ca0ececdb38d,square-like outline
+synth_star_0020.png,f02d0116cfdf2e72ff7a2da5e98892c4,rounded blob
+synth_star_0021.png,edcb6a62969555e3c2b7ffbbd4ff531e,square
+synth_star_0022.png,570d16a94c9324749dbeb259ef92bd5e,triangle-like outline
+synth_star_0023.png,92bfd4cdd37d4c412c3edbda5be9fd08,ambiguous loop with spikes

@@ -13,6 +13,7 @@ ROOT = Path(os.environ.get("SHAPES_ROOT", Path(__file__).resolve().parents[1]))
 RAW = ROOT / "data" / "raw"                       # data/raw/<class>/sX_<class>_NN.jpg
 PROCESSED = ROOT / "data" / "processed"           # data/processed/<split>/<class>/*.png
 SYNTHETIC = ROOT / "data" / "synthetic"           # data/synthetic/<class>/*.png (accepted cVAE samples)
+SYNTH_REVIEW = ROOT / "data" / "synthetic_manual_reject.csv"   # samples rejected by eye (filename,md5,reason)
 MANIFEST = ROOT / "data" / "split_manifest.csv"
 EXCLUSIONS = ROOT / "data" / "exclusions.csv"     # filename,reason  (confirmed exclusions, edited by hand)
 RESULTS = ROOT / "results"

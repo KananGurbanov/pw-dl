@@ -5,8 +5,8 @@ Examples (run from the project root):
   .venv/bin/python tools/import_photos.py --session 3 --class star IMG_0412.HEIC IMG_0413.HEIC --dry-run
 
 - Source files are never modified or deleted (copy only).
-- JPEGs are copied byte-for-byte (original kept, EXIF included); HEIC/PNG/WEBP are converted to JPEG (quality 95)
-  with the EXIF rotation applied.
+- JPEGs and PNGs are copied byte-for-byte (original kept, extension kept); HEIC/WEBP are converted to JPEG
+  (quality 95) with the EXIF rotation applied.
 - Numbering continues after the highest NN already in that class folder, in source filename order.
 - Exact duplicates of photos already imported are skipped.
 - Refuses to go over the 400-original-photo limit.
@@ -58,7 +58,7 @@ def main():
     dest = RAW / args.cls
     existing = [f for c in CLASSES if (RAW / c).exists() for f in (RAW / c).iterdir() if f.suffix.lower() in {".jpg", ".jpeg", ".png"}]
     known = {md5(f): f.name for f in existing}
-    if LOG.exists():   # converted files (HEIC/PNG) differ from their source, so also check source hashes
+    if LOG.exists():   # converted files (HEIC/WEBP) differ from their source, so also check source hashes
         for r in csv.DictReader(open(LOG)):
             if r.get("source_md5") and (RAW / r["class"] / r["new_name"]).exists():
                 known.setdefault(r["source_md5"], r["new_name"])
@@ -72,7 +72,8 @@ def main():
             skipped.append(f"{f.name} (identical to {known[h]})")
             continue
         known[h] = f.name
-        plan.append((f, f"s{args.session}_{args.cls}_{nxt:02d}.jpg", h))
+        ext = ".png" if f.suffix.lower() == ".png" else ".jpg"
+        plan.append((f, f"s{args.session}_{args.cls}_{nxt:02d}{ext}", h))
         nxt += 1
 
     total_after = len(existing) + len(plan)
@@ -99,7 +100,7 @@ def main():
             out = dest / name
             if out.exists():
                 sys.exit(f"Refusing to overwrite {out}")
-            converted = src.suffix.lower() not in {".jpg", ".jpeg"}
+            converted = src.suffix.lower() not in {".jpg", ".jpeg", ".png"}
             if converted:
                 from PIL import Image
                 Image.fromarray(load_rgb(src)).save(out, quality=95)

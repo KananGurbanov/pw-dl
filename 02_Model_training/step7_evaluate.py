@@ -5,7 +5,11 @@ Robustness check: the same metrics for every seed in SEEDS, with mean +- std and
 
 Writes results/evaluation/: metrics.json, comparison_table.md/.csv, per_seed.csv, predictions_test.csv,
 classification_report_{A,B}.txt, confusion_matrices.png, curves_A_vs_B.png, errors_{A,B}.png,
-correct_examples.png, disagreements.png
+correct_examples.png, disagreements.png, errors_all_seeds.png, stress_rotation.png/.csv
+
+Stress test (analysis only, never used to choose anything): the test drawings rotated by angles larger than the
+training augmentation (+-15 deg) to show where the models start to fail. The original photo is rotated and
+preprocessed again, as if the paper were turned.
 """
 import csv
 import json
@@ -16,15 +20,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
+import cv2
 from sklearn.metrics import (accuracy_score, classification_report, confusion_matrix, f1_score,
                              precision_recall_fscore_support)
 
-from common import CLASSES, ShapeCNN, load_rgb
+from common import CLASSES, ShapeCNN, load_rgb, preprocess, to_tensor
 from config import RAW, RESULTS, SEED, SEEDS, WEIGHTS
 from data_utils import load_split
 from viz import thumb
 
 OUT = RESULTS / "evaluation"
+STRESS_ANGLES = [0, 15, 30, 45, 90, 180]
 NAMES = {"A": "Run A (real only)", "B": "Run B (real + cVAE)"}
 
 
@@ -57,6 +63,20 @@ def mcnemar_exact(correct_a, correct_b):
     return dict(a_right_b_wrong=b, a_wrong_b_right=c, p_value=p)
 
 
+def rotate_photo(rgb, angle):
+    """Rotate the whole photo (like turning the paper); the canvas grows so nothing is cut off and the new corners
+    are filled with the paper colour (median of the photo border)."""
+    h, w = rgb.shape[:2]
+    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    paper = tuple(int(v) for v in np.median(border, 0))
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
+    cos, sin = abs(M[0, 0]), abs(M[0, 1])
+    nw, nh = int(h * sin + w * cos), int(h * cos + w * sin)
+    M[0, 2] += nw / 2 - w / 2
+    M[1, 2] += nh / 2 - h / 2
+    return cv2.warpAffine(rgb, M, (nw, nh), flags=cv2.INTER_LINEAR, borderValue=paper)
+
+
 def example_sheet(items, path, title):
     """items: list of (filename, true_idx, probs_A, probs_B). Shows photo + model input + both predictions."""
     if not items:
@@ -80,6 +100,8 @@ def example_sheet(items, path, title):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    for f in ["errors_A.png", "errors_B.png", "disagreements.png", "errors_all_seeds.png", "stress_rotation.png"]:
+        (OUT / f).unlink(missing_ok=True)   # example sheets are only written when non-empty: drop stale ones
     X, y, files = load_split("test")
     y = y.numpy()
     print(f"Test set: {len(y)} real images " + str({c: int((y == i).sum()) for i, c in enumerate(CLASSES)}))
@@ -106,6 +128,13 @@ def main():
                 mm = metrics(y, predict(load_model(path)[0], X))
                 row[f"{run}_accuracy"], row[f"{run}_macro_f1"] = mm["accuracy"], mm["macro_f1"]
         per_seed.append(row)
+    seed_errors = []   # (run, seed, test index, probs) for every misclassified test image of every seed
+    for s in SEEDS:
+        for run in "AB":
+            path = WEIGHTS / f"run{run}_seed{s}.pt"
+            if path.exists():
+                pr = predict(load_model(path)[0], X)
+                seed_errors += [(run, s, i, pr[i]) for i in np.where(pr.argmax(1) != y)[0]]
     full = [r for r in per_seed if "A_accuracy" in r and "B_accuracy" in r]
     seed_stats = {}
     for k in ["A_accuracy", "B_accuracy", "A_macro_f1", "B_macro_f1"]:
@@ -201,11 +230,63 @@ def main():
     dis = np.where(correct["A"] != correct["B"])[0][:12]
     example_sheet([item(i) for i in dis], OUT / "disagreements.png", "Test images where exactly one model is right")
 
+    if seed_errors:
+        n = len(seed_errors)
+        fig, axes = plt.subplots(n, 2, figsize=(6.4, 2.2 * n), squeeze=False)
+        for r, (run, s, i, pr) in enumerate(seed_errors):
+            axes[r, 0].imshow(thumb(load_rgb(RAW / CLASSES[y[i]] / files[i]), 220))
+            axes[r, 0].set_title(files[i], fontsize=8)
+            axes[r, 1].imshow(Xn[i], cmap="gray", vmin=0, vmax=1)
+            axes[r, 1].set_title(f"Run {run}, seed {s}: true {CLASSES[y[i]]}\npredicted {CLASSES[pr.argmax()]} "
+                                 f"({pr.max():.2f}), p(true) {pr[y[i]]:.2f}", fontsize=8)
+            for a in axes[r]:
+                a.axis("off")
+        fig.suptitle("Misclassified test images, all seeds", fontsize=10)
+        fig.tight_layout(rect=(0, 0, 1, 1 - 0.5 / (2.2 * n)))
+        fig.savefig(OUT / "errors_all_seeds.png", dpi=110)
+        plt.close(fig)
+
+    # ---------------- stress test: rotations beyond the training range (analysis only)
+    models = {r: load_model(WEIGHTS / f)[0] for r, f in [("A", "baseline.pt"), ("B", "augmented.pt")]}
+    stress, stress_wrong = [], []
+    for ang in STRESS_ANGLES:
+        Xr = torch.cat([to_tensor(preprocess(rotate_photo(load_rgb(RAW / CLASSES[y[i]] / files[i]), ang)))
+                        for i in range(len(X))])
+        row = dict(angle=ang)
+        for run in "AB":
+            pr = predict(models[run], Xr)
+            row[f"{run}_accuracy"] = float((pr.argmax(1) == y).mean())
+            if run == "A":
+                stress_wrong += [(ang, i, pr[i], Xr[i, 0].numpy()) for i in np.where(pr.argmax(1) != y)[0]]
+        stress.append(row)
+    with open(OUT / "stress_rotation.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["angle", "A_accuracy", "B_accuracy"])
+        w.writeheader()
+        w.writerows(stress)
+    show = stress_wrong[:16]
+    if show:
+        cols = 8
+        rows_ = (len(show) + cols - 1) // cols
+        fig, axes = plt.subplots(rows_, cols, figsize=(1.7 * cols, 2.3 * rows_), squeeze=False)
+        for a in axes.flat:
+            a.axis("off")
+        for k, (ang, i, pr, img) in enumerate(show):
+            a = axes.flat[k]
+            a.imshow(img, cmap="gray", vmin=0, vmax=1)
+            a.set_title(f"{ang} deg, true {CLASSES[y[i]]}\nA: {CLASSES[pr.argmax()]} ({pr.max():.2f})", fontsize=7)
+        fig.suptitle("Stress test: Run A mistakes on rotated test drawings (training used only +-15 deg)", fontsize=9)
+        fig.tight_layout()
+        fig.savefig(OUT / "stress_rotation.png", dpi=110)
+        plt.close(fig)
+
     out = dict(test_size=int(len(y)), test_per_class={c: int((y == i).sum()) for i, c in enumerate(CLASSES)},
                primary_seed=SEED, A=res["A"], B=res["B"], mcnemar=mc, per_seed=per_seed, seed_stats=seed_stats,
                best_epoch={r: ckpts[r]["best_epoch"] for r in "AB"},
                val={r: dict(loss=ckpts[r]["val_loss"], acc=ckpts[r]["val_acc"], macro_f1=ckpts[r]["val_macro_f1"]) for r in "AB"},
-               n_errors={r: int((~correct[r]).sum()) for r in "AB"})
+               n_errors={r: int((~correct[r]).sum()) for r in "AB"},
+               seed_errors=[dict(run=r, seed=s, file=files[i], true=CLASSES[y[i]], pred=CLASSES[pr.argmax()],
+                                 conf=float(pr.max())) for r, s, i, pr in seed_errors],
+               stress_rotation=stress)
     (OUT / "metrics.json").write_text(json.dumps(out, indent=2, default=float))
     print(f"Wrote {OUT}")
 

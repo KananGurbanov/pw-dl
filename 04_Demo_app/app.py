@@ -177,4 +177,4 @@ with gr.Blocks(title="Hand-drawn shape recognition") as demo:
 
 if __name__ == "__main__":
     import sys
-    demo.launch(max_file_size=f"{MAX_MB}mb", share="--share" in sys.argv)   # --share: public link (e.g. on Colab)
+    demo.launch(max_file_size=f"{MAX_MB}mb", share="--share" in sys.argv, show_error=True)   # --share: public link (e.g. on Colab)

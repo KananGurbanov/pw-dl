@@ -19,19 +19,28 @@ The assignment asks for a comparison:
 Then there is a small website (Gradio app): you upload a photo or draw with the mouse, and it shows what Run A and
 Run B think, side by side, plus a gallery of drawings the cVAE invented.
 
-## 2. What is already done
+## 2. Status (6 December 2026)
 
-All the code is written and tested on **computer-generated fake photos** (only to prove the code runs; those numbers
-mean nothing). One command does everything once the real photos exist:
+**The pipeline has run on our real drawings.** 150 drawings (circle 40, square 36, triangle 37, star 37), all from one
+session; 1 excluded (`s1_triangle_03`, three separate strokes). Split by drawing: 104 train / 22 val / 23 test.
 
-1. check the photos (blurry? duplicates? wrong counts?)
-2. clean them up: cut out the shape, make it white on black, resize to 32x32 pixels
-3. split them into train / validation / test **by session** (explained below)
-4. train Run A, train the cVAE, generate and filter fake drawings, train Run B (each 5 times with different seeds)
-5. evaluate on the test photos: accuracy, confusion matrices, examples of mistakes, comparison table
-6. write the report draft with all numbers filled in, and build the 01-05 submission folders
+| | Run A (real only) | Run B (real + cVAE) |
+|---|---|---|
+| test accuracy, seed 42 (app models) | 23/23 | 22/23 |
+| mean over 5 seeds | 98.3% | 98.3% |
 
-**What is missing is only our photos**, and then a few parts of the report that only we can write.
+So the cVAE images had **no measurable effect**. The cVAE is weak with ~26 drawings per class (its triangles and stars
+are mostly not recognisable); after the confidence filter and a review by eye, 43 synthetic images were used.
+Known weakness: squares tilted by 30-45 degrees are classified as circles (stress test in the report).
+
+**Still to do (only we can write these):**
+1. `01_Dataset/CAPTURE_NOTES.md`: date, who drew, paper, pens, lighting, phone; also in the report (section 2 TODO).
+2. Report section 9 "Individual contributions".
+3. Read `05_Report/report.md` end to end, check the error analysis and the "review by eye" of synthetic images
+   (`data/synthetic_manual_reject.csv`) - change anything you disagree with.
+4. Try the app (`cd 04_Demo_app && ../.venv/bin/python app.py`), upload to Google Drive, submit.
+
+The sections below were the plan before the photos existed; the drawing rules still explain the data choices.
 
 ## 3. What we do, step by step
 

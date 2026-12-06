@@ -1,0 +1,2 @@
+filename,reason
+s1_triangle_03.png,"drawn as three separate strokes; after preprocessing it reads as an open four-cornered shape, not a recognisable triangle"

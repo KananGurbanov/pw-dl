@@ -1,0 +1,96 @@
+{
+  "run": "A",
+  "model": "ShapeCNN (common.py)",
+  "n_params": 401956,
+  "classifier_config": {
+    "epochs": 60,
+    "batch_size": 64,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "lr_schedule": "cosine",
+    "dropout": 0.3,
+    "select_checkpoint_by": "lowest val loss",
+    "aug_rotation_deg": 15,
+    "aug_translate": 0.08,
+    "aug_scale": [
+      0.9,
+      1.1
+    ],
+    "aug_brightness": [
+      0.7,
+      1.3
+    ]
+  },
+  "data": {
+    "train_real_per_class": {
+      "circle": 28,
+      "square": 25,
+      "triangle": 25,
+      "star": 26
+    },
+    "val_per_class": {
+      "circle": 6,
+      "square": 5,
+      "triangle": 5,
+      "star": 6
+    },
+    "train_synthetic_per_class": {
+      "circle": 0,
+      "square": 0,
+      "triangle": 0,
+      "star": 0
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "per_seed": [
+    {
+      "seed": 42,
+      "best_epoch": 38,
+      "val_loss": 0.0068,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "seconds": 17.7
+    },
+    {
+      "seed": 43,
+      "best_epoch": 34,
+      "val_loss": 0.0237,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "seconds": 18.4
+    },
+    {
+      "seed": 44,
+      "best_epoch": 41,
+      "val_loss": 0.0193,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "seconds": 16.8
+    },
+    {
+      "seed": 45,
+      "best_epoch": 31,
+      "val_loss": 0.0044,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "seconds": 16.2
+    },
+    {
+      "seed": 46,
+      "best_epoch": 33,
+      "val_loss": 0.0262,
+      "val_acc": 1.0,
+      "val_macro_f1": 1.0,
+      "seconds": 19.5
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+filename,class_folder,session,name_ok,readable,md5,width,height,preprocess_error,blur_score,ink_fraction,n_components,n_big_components,touches_border,bbox_aspect,flags
+s1_circle_01.png,circle,s1,True,True,fa78532a006ab504c983a92c6c4c5df7,304,304,,46.3,0.0178,1,1,False,1.0,
+s1_circle_02.png,circle,s1,True,True,fd81b8f2242f6c893134469828c4aa01,393,393,,17.5,0.0296,1,1,False,1.01,
+s1_circle_03.png,circle,s1,True,True,702f2ed580dcdf4eb04c134ba0c9ea78,392,392,,141.6,0.0055,1,1,False,1.24,
+s1_circle_04.png,circle,s1,True,True,d0bfb84a50fcea91ed9090306f63ac9f,193,193,,12.7,0.0227,1,1,False,1.11,
+s1_circle_05.png,circle,s1,True,True,cef919317968c677595c8549df9a6eb6,210,210,,22.4,0.0177,1,1,False,1.02,
+s1_circle_06.png,circle,s1,True,True,6ccfb7ea0f27c227eea43fc6f3e9a2ed,271,271,,69.8,0.0057,1,1,False,1.0,
+s1_circle_07.png,circle,s1,True,True,5c0e2c276c827668eb4c000b51079d85,328,328,,6.6,0.0214,1,1,False,1.07,
+s1_circle_08.png,circle,s1,True,True,d409a7c92ec23b766a0bb6c56931d488,222,222,,46.0,0.03,1,1,False,1.02,
+s1_circle_09.png,circle,s1,True,True,5d85dc01151c2ef01f9a5c894cc79932,132,132,,4.2,0.0486,1,1,False,1.12,
+s1_circle_10.png,circle,s1,True,True,990c182b96c5a3d0078b19d613ad1176,193,186,,2.7,0.1003,1,1,False,1.09,blurry (sharpness 2.7 vs session median 11)
+s1_circle_11.png,circle,s1,True,True,b4f3056c08dd344e53731d1e19977c34,213,201,,34.7,0.0274,1,1,False,1.21,
+s1_circle_12.png,circle,s1,True,True,a951a711faedf2256b57468746661a1d,223,192,,31.2,0.0244,1,1,False,1.48,
+s1_circle_13.png,circle,s1,True,True,76e8a3881a52b2a41f810cce8b8ceadd,213,213,,3.4,0.0593,1,1,False,1.19,blurry (sharpness 3.4 vs session median 11)
+s1_circle_14.png,circle,s1,True,True,343928bde554680320de8d287666d039,123,123,,2.5,0.0741,1,1,False,1.06,blurry (sharpness 2.5 vs session median 11)
+s1_circle_15.png,circle,s1,True,True,ad1873d9b3c83d7de55571de97cbd9e6,271,245,,5.1,0.0423,1,1,False,1.35,
+s1_circle_16.png,circle,s1,True,True,38ede6d0ade2a21254148c26c19c0c69,215,200,,6.0,0.0379,1,1,False,1.12,
+s1_circle_17.png,circle,s1,True,True,efbc99ecba486683342782b4d548e78b,254,238,,3.3,0.0373,1,1,False,1.17,blurry (sharpness 3.3 vs session median 11)
+s1_circle_18.png,circle,s1,True,True,d9d21b62d70e4d7f04b22f139e162268,146,145,,3.9,0.1326,1,1,False,1.33,blurry (sharpness 3.9 vs session median 11)
+s1_circle_19.png,circle,s1,True,True,a1971e1d971bda7a8642fa301fb95547,151,141,,3.0,0.0391,1,1,False,1.17,blurry (sharpness 3.0 vs session median 11)
+s1_circle_20.png,circle,s1,True,True,d06430dc57eb9f4b2759eb702045a746,195,195,,14.0,0.0531,1,1,False,1.12,
+s1_circle_21.png,circle,s1,True,True,7e1f22e122c92cd001207742abb64736,207,207,,10.6,0.0292,1,1,False,1.29,
+s1_circle_22.png,circle,s1,True,True,b71b2cdecb064da8bbc7dad85d1469a2,292,292,,9.5,0.041,1,1,False,1.19,
+s1_circle_23.png,circle,s1,True,True,d4bd78d2d7e2a4ebbddf4b44cb30618c,312,312,,18.3,0.0441,1,1,False,1.51,
+s1_circle_24.png,circle,s1,True,True,bc952fad9f076d255fd7b433053fae80,257,257,,4.0,0.0537,1,1,False,1.05,
+s1_circle_25.png,circle,s1,True,True,9966471edce59c9d778eb2ddb92aca6c,301,301,,15.1,0.0124,1,1,False,1.26,
+s1_circle_26.png,circle,s1,True,True,8bc3cee121ea4b56cceb99f7d61260ac,315,315,,4.0,0.0378,1,1,False,1.04,
+s1_circle_27.png,circle,s1,True,True,abde2c4266f1f59d340bda173d5cb823,363,352,,17.9,0.0469,1,1,False,1.15,
+s1_circle_28.png,circle,s1,True,True,e4f6eaff478635bd230f43925143a978,303,303,,7.0,0.0292,1,1,False,1.25,
+s1_circle_29.png,circle,s1,True,True,8e618ef0447f7a1deca923a82055f33f,225,225,,4.1,0.0599,1,1,False,1.1,
+s1_circle_30.png,circle,s1,True,True,7e841c05b52fa3fad8a356ce250aa6c9,224,224,,13.7,0.0417,1,1,False,1.12,
+s1_circle_31.png,circle,s1,True,True,32c63e022322897394d4b5ed98413ac0,185,185,,8.1,0.0809,1,1,False,1.03,
+s1_circle_32.png,circle,s1,True,True,ec7f9237f56c9136584d28db2db401d5,263,247,,39.6,0.0137,1,1,False,1.19,
+s1_circle_33.png,circle,s1,True,True,97167400ba22df41514d1ae38e278860,200,200,,35.5,0.0156,1,1,False,1.13,
+s1_circle_34.png,circle,s1,True,True,192a92aebd33d4a0a85cf994287468ae,195,195,,12.7,0.0238,1,1,False,1.23,
+s1_circle_35.png,circle,s1,True,True,e31c75dae809a35db353d0844f223c26,186,186,,8.2,0.033,1,1,False,1.24,
+s1_circle_36.png,circle,s1,True,True,0b07e468834c10f1af48e4d19746dc82,191,191,,10.9,0.026,1,1,False,2.79,very elongated drawing (aspect 2.79)
+s1_circle_37.png,circle,s1,True,True,986f6f7fdae776743c73429d874676d5,431,431,,31.3,0.0043,1,1,False,1.22,
+s1_circle_38.png,circle,s1,True,True,6b54ba55cc1396eae3f07c6d9bda33e6,539,539,,44.5,0.0186,1,1,False,1.18,
+s1_circle_39.png,circle,s1,True,True,0fcf85213041c2d9d08dc531491a6954,382,382,,11.4,0.0186,1,1,False,1.02,
+s1_circle_40.png,circle,s1,True,True,fa042301ced6d64c78a4ad79424a29da,381,381,,10.0,0.02,1,1,False,1.13,
+s1_square_01.png,square,s1,True,True,bdf75b7ac7a946004166c9a9a0045f30,336,336,,12.2,0.0378,1,1,False,1.04,
+s1_square_02.png,square,s1,True,True,963903b747201bf567c17c79e0453ff8,437,437,,72.1,0.0113,1,1,False,1.01,
+s1_square_03.png,square,s1,True,True,5411ee07988ee7962181dd120147ad47,213,213,,10.6,0.0197,1,1,False,1.2,
+s1_square_04.png,square,s1,True,True,5a430ec7f2f20b37fecac4e5b743266f,196,196,,17.9,0.0197,1,1,False,1.32,
+s1_square_05.png,square,s1,True,True,18ce1f685efea81e4406e93c6a319111,366,366,,176.4,0.0071,1,1,False,1.1,
+s1_square_06.png,square,s1,True,True,9934ef88213648bab0b95e1aad2f8766,293,335,,13.4,0.0254,1,1,False,1.51,
+s1_square_07.png,square,s1,True,True,91a17e2de0c37bd07cd2ad7a9e34b6ab,246,246,,17.2,0.0264,2,1,False,1.42,
+s1_square_08.png,square,s1,True,True,ec4d80a38c6305bb5ddde18c58f7102f,196,196,,37.7,0.0566,1,1,False,1.03,
+s1_square_09.png,square,s1,True,True,07d0be1e59415e46f41d0502976895bf,179,179,,22.4,0.0545,1,1,False,1.1,
+s1_square_10.png,square,s1,True,True,1ce1711f9480380d19641d042a1e34c2,175,175,,3.4,0.1116,1,1,False,1.22,blurry (sharpness 3.4 vs session median 11)
+s1_square_11.png,square,s1,True,True,b28b9e080fbe1357a4acc7c079c23e66,119,119,,2.6,0.0775,1,1,False,1.03,blurry (sharpness 2.6 vs session median 11)
+s1_square_12.png,square,s1,True,True,c1897f3f17c017e6acb4f23a54f3d4bf,205,205,,37.7,0.0211,1,1,False,1.39,
+s1_square_13.png,square,s1,True,True,979dbc5bf20f093bf02166207b8bc924,252,250,,5.1,0.0492,1,1,False,1.16,
+s1_square_14.png,square,s1,True,True,aeef18f85058ffe657605cb9e1f74d55,209,209,,8.7,0.0336,1,1,False,1.08,
+s1_square_15.png,square,s1,True,True,8bd8d988e3e3bb76cfba7b86542dd6fc,261,257,,2.9,0.0438,1,1,False,1.1,blurry (sharpness 2.9 vs session median 11)
+s1_square_16.png,square,s1,True,True,df8284406bb989769b0ac75d2425f29b,144,131,,4.0,0.0644,1,1,False,1.42,
+s1_square_17.png,square,s1,True,True,db5656a2012a5ff44f4f3be5e37bff73,188,137,,6.4,0.0705,1,1,False,1.41,
+s1_square_18.png,square,s1,True,True,1f44cb2030811bd89e3f49533911b607,189,189,,4.7,0.094,1,1,False,1.2,
+s1_square_19.png,square,s1,True,True,1554456666ab5714e30b2939b9c4d630,171,171,,7.9,0.0742,1,1,False,1.32,
+s1_square_20.png,square,s1,True,True,3a0b5c22258ba2784ce9471b4c200252,245,245,,5.3,0.0667,1,1,False,1.1,
+s1_square_21.png,square,s1,True,True,c128b4bcc7625407deb968c869c1b8dd,291,291,,9.9,0.0264,1,1,False,1.32,
+s1_square_22.png,square,s1,True,True,3dc90c16474a49125afcfa47398b4e5b,262,247,,4.1,0.0584,1,1,False,1.34,
+s1_square_23.png,square,s1,True,True,aab08469e94e96ae64e2b694273101af,308,275,,9.1,0.0537,1,1,False,1.31,
+s1_square_24.png,square,s1,True,True,40e2af2bcf92fe60685c9bce2ac064b3,326,297,,22.0,0.0598,1,1,False,1.37,
+s1_square_25.png,square,s1,True,True,f89ab3b52c11d9a595f185055084cd44,370,370,,40.0,0.0144,1,1,False,1.03,
+s1_square_26.png,square,s1,True,True,1831041dedc574bc64fa8bc3ea852043,262,274,,7.7,0.0382,1,1,False,1.2,
+s1_square_27.png,square,s1,True,True,79e8c9533bb0a4b86b8626528b49223b,383,383,,9.2,0.0284,1,1,False,1.1,
+s1_square_28.png,square,s1,True,True,af6ab9f198c0ad99bc61f80d95d509c0,307,307,,39.9,0.0319,1,1,False,1.12,
+s1_square_29.png,square,s1,True,True,804de680846e2f5f9cea8f93ce8cd4fe,226,226,,22.5,0.0567,1,1,False,1.07,
+s1_square_30.png,square,s1,True,True,d4bbb965fe009ce945a193b5a576c543,209,209,,12.4,0.0632,1,1,False,1.03,
+s1_square_31.png,square,s1,True,True,f656e613bfff0bc0fb33cb1558300070,201,201,,17.6,0.0689,1,1,False,1.07,
+s1_square_32.png,square,s1,True,True,6eacd77c4c7c9996742edf324b5e9917,239,239,,16.7,0.0227,2,2,False,1.04,
+s1_square_33.png,square,s1,True,True,2967714c777ed969f352e4ef3fcf3406,316,316,,7.9,0.0113,1,1,False,1.49,
+s1_square_34.png,square,s1,True,True,b7d65f59d0c23225eacfbd9ef79a04bc,381,381,,13.2,0.0204,2,2,False,1.11,
+s1_square_35.png,square,s1,True,True,c056a4740d62fdc790ceec9541aa95e8,527,477,,34.2,0.0245,1,1,False,1.42,
+s1_square_36.png,square,s1,True,True,17748abe68b08ae1ce41fd3386b2e211,220,220,,2.6,0.0574,1,1,False,1.12,blurry (sharpness 2.6 vs session median 11)
+s1_star_01.png,star,s1,True,True,0393049e4e2844a3faed37cf6dd03c3d,331,331,,70.6,0.0225,3,1,False,1.04,
+s1_star_02.png,star,s1,True,True,d698e4d7c9635700e185edfdcb5c9ec8,428,428,,227.9,0.0131,1,1,False,1.44,
+s1_star_03.png,star,s1,True,True,1994e8688c000f29809253d500d56ea7,394,394,,10.0,0.0518,1,1,False,1.54,
+s1_star_04.png,star,s1,True,True,e77df5fb607863270b456fbab4e3130f,348,411,,185.4,0.0195,1,1,False,1.63,
+s1_star_05.png,star,s1,True,True,6ef3e2d1e61fe64adbf903f9f867e1a6,173,173,,14.9,0.0372,1,1,False,1.39,
+s1_star_06.png,star,s1,True,True,c06f8ab17e4c408a7e49b96125432377,174,245,,36.0,0.0262,1,1,False,1.95,
+s1_star_07.png,star,s1,True,True,40488c83ead0ef2c16d6c388e1a62198,347,347,,16.6,0.0261,1,1,False,1.69,
+s1_star_08.png,star,s1,True,True,b3fad8fd33fe6bea09515c9834aee669,186,186,,17.3,0.0489,1,1,False,1.24,
+s1_star_09.png,star,s1,True,True,c89f97f47a82353171c1c9b9b1aaac43,200,200,,20.5,0.0346,4,3,False,1.17,3 large separate marks (more than one symbol / text?)
+s1_star_10.png,star,s1,True,True,3334b5fe74b3afdbd716f19ed7c1ef5c,178,178,,27.1,0.0609,1,1,False,1.04,
+s1_star_11.png,star,s1,True,True,a3e7b206d633cbf4491707d195d058ce,135,135,,2.4,0.1691,1,1,False,1.34,blurry (sharpness 2.4 vs session median 11)
+s1_star_12.png,star,s1,True,True,a833cebaa74fc4cf7b795705fbab8470,220,209,,3.5,0.1226,1,1,False,1.32,blurry (sharpness 3.5 vs session median 11)
+s1_star_13.png,star,s1,True,True,b6c5e69e358174c443676bdeebf8d419,279,231,,44.5,0.0347,1,1,False,1.64,
+s1_star_14.png,star,s1,True,True,41de49024d9a3e8051df488aa51e7900,134,134,,1.9,0.146,1,1,False,1.24,blurry (sharpness 1.9 vs session median 11)
+s1_star_15.png,star,s1,True,True,ceb94c0939da62fac51e3f93751af521,316,282,,6.7,0.0481,1,1,False,1.3,
+s1_star_16.png,star,s1,True,True,40e608eb5b7b6db4e279b19720a78d0e,232,232,,3.2,0.0982,1,1,False,1.25,blurry (sharpness 3.2 vs session median 11)
+s1_star_17.png,star,s1,True,True,2fcd2cc50dbd1c043d727522dc4f1a3f,182,182,,8.7,0.0627,1,1,False,1.14,
+s1_star_18.png,star,s1,True,True,cd21009b22abd97fbc9b01554c06d724,173,150,,3.8,0.174,1,1,False,1.41,blurry (sharpness 3.8 vs session median 11)
+s1_star_19.png,star,s1,True,True,d56ab17fed320b019ea4daf0346d2da6,188,188,,10.1,0.0528,1,1,False,1.41,
+s1_star_20.png,star,s1,True,True,7305f759f55d1a6ee379b6a87d36c3c0,223,223,,3.0,0.1139,1,1,False,1.02,blurry (sharpness 3.0 vs session median 11)
+s1_star_21.png,star,s1,True,True,c296e6b3e1641c2abbd883b15fb4bd15,273,273,,6.4,0.0376,1,1,False,1.34,
+s1_star_22.png,star,s1,True,True,9601b8a667803da4be8f8c61238fefaf,306,306,,36.3,0.0293,1,1,False,1.14,
+s1_star_23.png,star,s1,True,True,78b2a62734b9000a81e26cdcacbcf8bc,311,279,,6.4,0.0763,1,1,False,1.36,
+s1_star_24.png,star,s1,True,True,40c8764cd4b18032b9f533576f763035,363,363,,5.1,0.0445,1,1,False,1.08,
+s1_star_25.png,star,s1,True,True,b131bee278afff4269bdd5a61054ead9,323,323,,5.5,0.0636,1,1,False,1.09,
+s1_star_26.png,star,s1,True,True,f7da64dc4c4d9d03584008654cb782b0,326,294,,16.1,0.0388,1,1,False,1.35,
+s1_star_27.png,star,s1,True,True,0f9671d1bac00e9149d21f5f5aa29540,301,301,,8.6,0.0728,1,1,False,1.34,
+s1_star_28.png,star,s1,True,True,192a279607c7da05dcb1cfd0ea13b331,225,225,,9.4,0.0813,1,1,False,1.25,
+s1_star_29.png,star,s1,True,True,e475941992a8f63ef8697312a0c6c6a4,209,209,,25.5,0.0577,1,1,False,1.23,
+s1_star_30.png,star,s1,True,True,47962fd5249969eee4bcc72677f4b427,255,192,,47.8,0.0276,1,1,False,2.01,very elongated drawing (aspect 2.01)
+s1_star_31.png,star,s1,True,True,d9a8147d1b3e037c35de09301a521965,162,162,,10.0,0.0553,1,1,False,1.03,
+s1_star_32.png,star,s1,True,True,6bf5765176895fcad1326ad4fc634aeb,184,184,,12.9,0.0491,1,1,False,1.2,
+s1_star_33.png,star,s1,True,True,d5802b95467efc6bf0f01c756d3f3b35,138,138,,5.4,0.0742,1,1,False,1.01,
+s1_star_34.png,star,s1,True,True,4f6e955c0a4a51e6f1692c97578cf335,352,352,,6.7,0.0787,1,1,False,1.08,
+s1_star_35.png,star,s1,True,True,70da0d9a558414b80798387d618e36e2,305,305,,11.1,0.0344,1,1,False,1.28,
+s1_star_36.png,star,s1,True,True,0c2708aeaae511f647c5f63bfb964222,462,462,,53.9,0.0124,1,1,False,1.42,
+s1_star_37.png,star,s1,True,True,796a6c2affcbf715f57b1ca05c378e21,416,416,,7.6,0.0325,1,1,False,1.04,
+s1_triangle_01.png,triangle,s1,True,True,6163141a41c3dcb2d6ccf1dd59b96efb,290,290,,3.3,0.0406,1,1,False,1.12,blurry (sharpness 3.3 vs session median 11)
+s1_triangle_02.png,triangle,s1,True,True,919efdee56797d630ea12aa7721333e1,442,442,,24.6,0.0233,1,1,False,1.06,
+s1_triangle_03.png,triangle,s1,True,True,c73b0a2f29d4ebe728b0ca5ec02bd4bf,259,259,,13.0,0.013,6,3,False,1.18,3 large separate marks (more than one symbol / text?)
+s1_triangle_04.png,triangle,s1,True,True,ec70b6217a02134713ca22b5aeac580d,498,498,,214.1,0.0059,1,1,False,1.4,
+s1_triangle_05.png,triangle,s1,True,True,c7688d9957af537cbc37690387a8f353,223,262,,23.6,0.0191,1,1,False,1.85,
+s1_triangle_06.png,triangle,s1,True,True,a20a8ccdcfb106f911872731129b84d8,413,413,,112.8,0.0073,1,1,False,1.79,
+s1_triangle_07.png,triangle,s1,True,True,1b1fd25ba94b5e5edecc5aebf403ea4b,259,259,,16.0,0.0129,1,1,False,1.23,
+s1_triangle_08.png,triangle,s1,True,True,bd6e3f23f48fadcb03b84a8235d9fbd7,337,337,,7.8,0.0254,1,1,False,2.35,very elongated drawing (aspect 2.35)
+s1_triangle_09.png,triangle,s1,True,True,90e6ae878e46ed662b79cb80b083ffb9,232,232,,16.8,0.0228,1,1,False,1.78,
+s1_triangle_10.png,triangle,s1,True,True,20a7f9e016cf7698b65f06e62eea6f26,181,145,,15.0,0.0312,1,1,False,1.42,
+s1_triangle_11.png,triangle,s1,True,True,d3616778e277b972b1906cffb22476a8,143,134,,3.3,0.0684,1,1,False,1.52,blurry (sharpness 3.3 vs session median 11)
+s1_triangle_12.png,triangle,s1,True,True,684bed959313db798b56f87a5bded685,217,203,,26.7,0.0199,1,1,False,1.31,
+s1_triangle_13.png,triangle,s1,True,True,bc6c44292bc564b1cb9a02850cf14c5e,273,226,,5.4,0.0503,1,1,False,1.62,
+s1_triangle_14.png,triangle,s1,True,True,870034fbbe66bf56be64515fced0954a,101,85,,1.7,0.1661,1,1,False,1.42,blurry (sharpness 1.7 vs session median 11)
+s1_triangle_15.png,triangle,s1,True,True,f411fc56884f10f2d5050db5c9df1ca1,305,266,,4.6,0.0398,1,1,False,1.49,
+s1_triangle_16.png,triangle,s1,True,True,629e2a7d0daac349567479d8323bb904,161,161,,7.2,0.0374,1,1,False,1.01,
+s1_triangle_17.png,triangle,s1,True,True,ca125aad5cecd361238afe0867bac045,241,240,,3.0,0.0629,1,1,False,1.87,blurry (sharpness 3.0 vs session median 11)
+s1_triangle_18.png,triangle,s1,True,True,bd13e9f6be0b4d8de16fea6058e938c4,120,120,,2.8,0.0668,2,2,False,1.12,blurry (sharpness 2.8 vs session median 11)
+s1_triangle_19.png,triangle,s1,True,True,eae4e8cebeb8c95fbf1046f0343428c3,131,118,,3.4,0.0641,1,1,False,1.4,blurry (sharpness 3.4 vs session median 11)
+s1_triangle_20.png,triangle,s1,True,True,3deb11834360b5243ab68df10e9c425f,161,161,,3.1,0.0465,1,1,False,1.0,blurry (sharpness 3.1 vs session median 11)
+s1_triangle_21.png,triangle,s1,True,True,6ae07ebaeda1987df1021b6b2977eaf5,202,154,,4.6,0.0533,2,2,False,1.55,
+s1_triangle_22.png,triangle,s1,True,True,5ea8fc88c993df484ae68f7041842622,326,312,,11.8,0.0334,1,1,False,1.27,
+s1_triangle_23.png,triangle,s1,True,True,bd80072402df04efe93e62b0ab7d3059,286,286,,19.1,0.0165,1,1,False,1.4,
+s1_triangle_24.png,triangle,s1,True,True,5ccc2d43cf1ee81964c3225b598080a5,302,302,,11.6,0.0427,1,1,False,1.34,
+s1_triangle_25.png,triangle,s1,True,True,79d85e54d3c01fddf003dfd299069e85,311,311,,20.9,0.0429,1,1,False,1.42,
+s1_triangle_26.png,triangle,s1,True,True,61767380be41fb57b47bc3c577c650f5,286,286,,15.9,0.0174,1,1,False,1.31,
+s1_triangle_27.png,triangle,s1,True,True,41eb21e92d61f711a4627ac550d454e9,311,311,,10.6,0.0311,1,1,False,1.17,
+s1_triangle_28.png,triangle,s1,True,True,07ca4371f616e0ae045410612b48e868,289,289,,21.2,0.0393,1,1,False,1.73,
+s1_triangle_29.png,triangle,s1,True,True,be0a46708f8856a4bf5ae935ca0a24d3,299,299,,41.3,0.0311,1,1,False,1.24,
+s1_triangle_30.png,triangle,s1,True,True,8944d7015542f9bd9cceab5c3d7a5622,185,185,,11.0,0.0412,1,1,False,1.17,
+s1_triangle_31.png,triangle,s1,True,True,7ad0061169963947b3a2b2deb6146a37,288,247,,46.4,0.0323,1,1,False,1.64,
+s1_triangle_32.png,triangle,s1,True,True,44a380d1f8ba0f2c226615510237dfb3,263,263,,28.1,0.0113,1,1,False,1.21,
+s1_triangle_33.png,triangle,s1,True,True,4dfdc63f7c41899c34f1c24056453fd6,216,168,,14.4,0.0744,1,1,False,1.7,
+s1_triangle_34.png,triangle,s1,True,True,3ac2d5fa6fadbfcc9ee8445d9c6bac2d,383,356,,30.0,0.0104,1,1,False,1.95,
+s1_triangle_35.png,triangle,s1,True,True,f535eedd74c5cead6307e2463c536f96,487,465,,19.0,0.0277,1,1,False,1.52,
+s1_triangle_36.png,triangle,s1,True,True,e993df4c8ef4c6fe84f1cbb9943cfdad,348,348,,11.0,0.0157,1,1,False,1.36,
+s1_triangle_37.png,triangle,s1,True,True,ba89c4060bde69c54a26df5f426d0a63,540,491,,8.9,0.0141,1,1,False,2.42,very elongated drawing (aspect 2.42)

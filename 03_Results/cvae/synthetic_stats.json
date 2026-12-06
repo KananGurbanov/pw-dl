@@ -1,0 +1,70 @@
+{
+  "settings": {
+    "ratio": 1.0,
+    "min_confidence": 0.9,
+    "temperature": 1.0,
+    "max_candidates_factor": 10,
+    "min_peak": 0.5,
+    "near_copy_mad": 0.01,
+    "seed": 42
+  },
+  "per_class": {
+    "circle": {
+      "real_train": 28,
+      "target": 28,
+      "candidates": 77,
+      "accepted": 28,
+      "acceptance_rate": 0.364,
+      "rejected": {
+        "empty": 0,
+        "low_confidence": 21,
+        "wrong_class": 28,
+        "near_copy": 0
+      }
+    },
+    "square": {
+      "real_train": 25,
+      "target": 25,
+      "candidates": 43,
+      "accepted": 25,
+      "acceptance_rate": 0.581,
+      "rejected": {
+        "empty": 0,
+        "low_confidence": 11,
+        "wrong_class": 7,
+        "near_copy": 0
+      }
+    },
+    "triangle": {
+      "real_train": 25,
+      "target": 25,
+      "candidates": 250,
+      "accepted": 9,
+      "acceptance_rate": 0.036,
+      "rejected": {
+        "empty": 1,
+        "low_confidence": 73,
+        "wrong_class": 167,
+        "near_copy": 0
+      }
+    },
+    "star": {
+      "real_train": 26,
+      "target": 26,
+      "candidates": 31,
+      "accepted": 26,
+      "acceptance_rate": 0.839,
+      "rejected": {
+        "empty": 0,
+        "low_confidence": 2,
+        "wrong_class": 3,
+        "near_copy": 0
+      }
+    }
+  },
+  "total": {
+    "real_train": 104,
+    "accepted": 88,
+    "candidates": 401
+  }
+}
