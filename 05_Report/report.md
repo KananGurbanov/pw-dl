@@ -10,7 +10,13 @@ We classify photos of a single hand-drawn shape into 4 classes (circle, square, 
 
 **Collection.** We photographed **394 original drawings** (limit 400) in 3 capture sessions (s1, s2, s3). Every image shows exactly one shape and is labelled by its folder; the filename prefix `sX_` records the session and `data/import_log.csv` records the original cut-out name, including the sheet it came from. Session 1 drawings were photographed one per image; in sessions 2 and 3 we drew many shapes (all four classes mixed, several pens) on A4 sheets, photographed each sheet (12 + 2 photos) and cut out every drawing as its own image, so the 394 originals are individually drawn shapes.
 
-> **TODO (us):** describe each session in one line: paper (white / sticky notes), pens/markers, lighting, phone, who drew, and how much size/rotation/stroke variation we used.
+All drawings were made and photographed indoors in an office under normal office lighting, with a phone camera (details in `01_Dataset/CAPTURE_NOTES.md`):
+
+- **s1 (Kanan, 150 drawings):** white/cream office paper; pink and teal markers, red and blue/violet ballpoint pens, grey pencil; one photo per drawing.
+- **s2 (Sakina, 221 drawings, 12 sheets):** white A4 paper with all four shapes mixed on each sheet; pink and teal markers, red and dark-blue ballpoint pens, grey pencil.
+- **s3 (Sakina, 23 drawings, 2 sheets):** white A4 paper, all four shapes mixed; black ballpoint pen.
+
+Within every session we varied size, position, orientation (triangles pointing in all directions, some squares drawn as diamonds), stroke thickness and proportions, and used every pen colour for every class, so colour cannot identify the class.
 
 | class | s1 | s2 | s3 | total | excluded | used |
 |---|---|---|---|---|---|---|
@@ -176,4 +182,8 @@ This matches the grids and the error sheets. The cVAE learns circles and upright
 
 ## 9. Individual contributions
 
-> **TODO (Kanan & Sakina):** who collected which sessions, who labelled/cleaned, who wrote and ran which part, who built the app and wrote the report.
+- **Kanan:** drew and photographed session 1 (150 drawings).
+- **Sakina:** drew and photographed sessions 2 and 3 (14 sheets, 244 drawings).
+- **Both:** decided which drawings to exclude, reviewed the synthetic images and the error analysis.
+
+> **TODO (Kanan & Sakina):** add who wrote and ran which part of the code (preprocessing, CNN, cVAE, evaluation), who built the app and who wrote the report.

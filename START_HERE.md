@@ -38,8 +38,8 @@ diamond. Note: the old session-1-only models scored 98% on their own session but
 why the split by sheet matters (in the report, section 6).
 
 **Still to do (only we can write these):**
-1. `01_Dataset/CAPTURE_NOTES.md`: date, who drew, paper, pens, lighting, phone; also in the report (section 2 TODO).
-2. Report section 9 "Individual contributions" (and section 2: one line per session).
+1. ~~Capture notes~~ done: `01_Dataset/CAPTURE_NOTES.md` and report section 2.
+2. Report section 9: add who did which part of the code / app / report (data collection is filled in).
 3. Read `05_Report/report.md` end to end, check the error analysis and the "review by eye" of synthetic images
    (`data/synthetic_manual_reject.csv`) - change anything you disagree with.
 4. Try the app (`cd 04_Demo_app && ../.venv/bin/python app.py`), upload to Google Drive, submit.
