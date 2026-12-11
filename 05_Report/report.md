@@ -182,8 +182,6 @@ This matches the grids and the error sheets. The cVAE learns circles and upright
 
 ## 9. Individual contributions
 
-- **Kanan:** drew and photographed session 1 (150 drawings).
-- **Sakina:** drew and photographed sessions 2 and 3 (14 sheets, 244 drawings).
-- **Both:** decided which drawings to exclude, reviewed the synthetic images and the error analysis.
-
-> **TODO (Kanan & Sakina):** add who wrote and ran which part of the code (preprocessing, CNN, cVAE, evaluation), who built the app and who wrote the report.
+- **Kanan:** drew and photographed session 1 (150 drawings); wrote the preprocessing, the data split and the training code for the CNN (Run A / Run B) and the cVAE; ran the experiments over 5 seeds; built the Gradio app.
+- **Sakina:** drew and photographed sessions 2 and 3 (14 sheets, 244 drawings) and cut out the individual drawings; checked the dataset (exclusions, borderline drawings); wrote the evaluation and error analysis and the discussion part of the report.
+- **Both:** decided which drawings to exclude, reviewed the generated images by eye, looked through the error sheets together and wrote and proofread the final report.

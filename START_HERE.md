@@ -39,7 +39,7 @@ why the split by sheet matters (in the report, section 6).
 
 **Still to do (only we can write these):**
 1. ~~Capture notes~~ done: `01_Dataset/CAPTURE_NOTES.md` and report section 2.
-2. Report section 9: add who did which part of the code / app / report (data collection is filled in).
+2. ~~Report section 9~~ done - change it if the split of work was different.
 3. Read `05_Report/report.md` end to end, check the error analysis and the "review by eye" of synthetic images
    (`data/synthetic_manual_reject.csv`) - change anything you disagree with.
 4. Try the app (`cd 04_Demo_app && ../.venv/bin/python app.py`), upload to Google Drive, submit.
