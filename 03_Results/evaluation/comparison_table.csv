@@ -1,15 +1,15 @@
 metric,run_A_real_only,run_B_real_plus_cvae,B_minus_A
-Accuracy,1.0,0.9565,-0.0435
-Macro F1,1.0,0.953,-0.047
+Accuracy,0.9655,0.9483,-0.0172
+Macro F1,0.966,0.9488,-0.0172
 circle precision,1.0,1.0,0.0
-circle recall,1.0,1.0,0.0
-circle f1,1.0,1.0,0.0
-square precision,1.0,1.0,0.0
-square recall,1.0,1.0,0.0
-square f1,1.0,1.0,0.0
-triangle precision,1.0,0.8571,-0.1429
+circle recall,0.9375,0.875,-0.0625
+circle f1,0.9677,0.9333,-0.0344
+square precision,1.0,0.9286,-0.0714
+square recall,0.9286,0.9286,0.0
+square f1,0.963,0.9286,-0.0344
+triangle precision,0.875,0.875,0.0
 triangle recall,1.0,1.0,0.0
-triangle f1,1.0,0.9231,-0.0769
+triangle f1,0.9333,0.9333,0.0
 star precision,1.0,1.0,0.0
-star recall,1.0,0.8,-0.2
-star f1,1.0,0.8889,-0.1111
+star recall,1.0,1.0,0.0
+star f1,1.0,1.0,0.0

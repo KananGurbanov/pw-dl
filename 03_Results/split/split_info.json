@@ -1,36 +1,143 @@
 {
-  "reason": "only 1 session(s): a session-level split is impossible, splitting by drawing",
-  "seed": 42,
-  "mode": "image",
+  "assignment": {
+    "s1": "train",
+    "sheet b2-01": "train",
+    "sheet b2-02": "train",
+    "sheet b2-03": "train",
+    "sheet b2-04": "train",
+    "sheet b2-05": "val",
+    "sheet b2-06": "test",
+    "sheet b2-07": "test",
+    "sheet b2-08": "test",
+    "sheet b2-09": "train",
+    "sheet b2-10": "train",
+    "sheet b2-11": "val",
+    "sheet b2-12": "train",
+    "sheet b3-01": "val",
+    "sheet b3-02": "train"
+  },
+  "group_sizes": {
+    "s1": {
+      "circle": 40,
+      "square": 36,
+      "triangle": 36,
+      "star": 37
+    },
+    "sheet b2-01": {
+      "circle": 4,
+      "square": 1,
+      "triangle": 4,
+      "star": 3
+    },
+    "sheet b2-02": {
+      "circle": 3,
+      "square": 2,
+      "triangle": 3,
+      "star": 3
+    },
+    "sheet b2-03": {
+      "circle": 4,
+      "square": 4,
+      "triangle": 4,
+      "star": 4
+    },
+    "sheet b2-04": {
+      "circle": 4,
+      "square": 3,
+      "triangle": 5,
+      "star": 3
+    },
+    "sheet b2-05": {
+      "circle": 10,
+      "square": 9,
+      "triangle": 9,
+      "star": 10
+    },
+    "sheet b2-06": {
+      "circle": 3,
+      "square": 3,
+      "triangle": 3,
+      "star": 3
+    },
+    "sheet b2-07": {
+      "circle": 4,
+      "square": 4,
+      "triangle": 4,
+      "star": 4
+    },
+    "sheet b2-08": {
+      "circle": 9,
+      "square": 7,
+      "triangle": 7,
+      "star": 7
+    },
+    "sheet b2-09": {
+      "circle": 4,
+      "square": 2,
+      "triangle": 4,
+      "star": 2
+    },
+    "sheet b2-10": {
+      "circle": 3,
+      "square": 4,
+      "triangle": 2,
+      "star": 1
+    },
+    "sheet b2-11": {
+      "circle": 3,
+      "square": 4,
+      "triangle": 2,
+      "star": 1
+    },
+    "sheet b2-12": {
+      "circle": 10,
+      "square": 10,
+      "triangle": 9,
+      "star": 9
+    },
+    "sheet b3-01": {
+      "circle": 4,
+      "square": 1,
+      "triangle": 4,
+      "star": 3
+    },
+    "sheet b3-02": {
+      "circle": 3,
+      "square": 2,
+      "triangle": 3,
+      "star": 3
+    }
+  },
+  "mode": "sheet",
   "counts": {
     "circle": {
-      "train": 28,
-      "val": 6,
-      "test": 6,
+      "train": 75,
+      "val": 17,
+      "test": 16,
       "excluded": 0
     },
     "square": {
-      "train": 25,
-      "val": 5,
-      "test": 6,
+      "train": 64,
+      "val": 14,
+      "test": 14,
       "excluded": 0
     },
     "triangle": {
-      "train": 25,
-      "val": 5,
-      "test": 6,
-      "excluded": 1
+      "train": 70,
+      "val": 15,
+      "test": 14,
+      "excluded": 2
     },
     "star": {
-      "train": 26,
-      "val": 6,
-      "test": 5,
+      "train": 65,
+      "val": 14,
+      "test": 14,
       "excluded": 0
     }
   },
   "fractions": [
-    0.698,
-    0.148,
-    0.154
+    0.699,
+    0.153,
+    0.148
   ]
 }

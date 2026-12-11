@@ -19,23 +19,27 @@ The assignment asks for a comparison:
 Then there is a small website (Gradio app): you upload a photo or draw with the mouse, and it shows what Run A and
 Run B think, side by side, plus a gallery of drawings the cVAE invented.
 
-## 2. Status (6 December 2026)
+## 2. Status (11 December 2026)
 
-**The pipeline has run on our real drawings.** 150 drawings (circle 40, square 36, triangle 37, star 37), all from one
-session; 1 excluded (`s1_triangle_03`, three separate strokes). Split by drawing: 104 train / 22 val / 23 test.
+**The pipeline has run on all our drawings: 394 originals in 3 sessions** (s1: 150 single photos; s2: 12 sheets,
+s3: 2 sheets, cut out per drawing). 11 cut-outs that were clearly not their class were not imported
+(`data/not_imported.csv`), 2 open triangles are excluded (`data/exclusions.csv`). The split keeps **every sheet in one
+split**, so the 58 test images come from 3 sheets the models never saw (274/60/58 -> 70/15/15, balanced per class).
 
 | | Run A (real only) | Run B (real + cVAE) |
 |---|---|---|
-| test accuracy, seed 42 (app models) | 23/23 | 22/23 |
-| mean over 5 seeds | 98.3% | 98.3% |
+| test accuracy, seed 42 (app models) | 56/58 (96.6%) | 55/58 (94.8%) |
+| mean over 5 seeds | 95.9% | 94.8% |
 
-So the cVAE images had **no measurable effect**. The cVAE is weak with ~26 drawings per class (its triangles and stars
-are mostly not recognisable); after the confidence filter and a review by eye, 43 synthetic images were used.
-Known weakness: squares tilted by 30-45 degrees are classified as circles (stress test in the report).
+So the cVAE images had **no measurable effect** (McNemar p = 1.0); if anything Run B is a bit less robust: it calls
+tilted squares "circle" in the rotation stress test. Only 112 of 274 auto-accepted synthetic images passed the review
+by eye (the cVAE's triangles and stars are mostly not recognisable). Errors are flat ellipses, skewed squares and a
+diamond. Note: the old session-1-only models scored 98% on their own session but only 89% on the new sheets, which is
+why the split by sheet matters (in the report, section 6).
 
 **Still to do (only we can write these):**
 1. `01_Dataset/CAPTURE_NOTES.md`: date, who drew, paper, pens, lighting, phone; also in the report (section 2 TODO).
-2. Report section 9 "Individual contributions".
+2. Report section 9 "Individual contributions" (and section 2: one line per session).
 3. Read `05_Report/report.md` end to end, check the error analysis and the "review by eye" of synthetic images
    (`data/synthetic_manual_reject.csv`) - change anything you disagree with.
 4. Try the app (`cd 04_Demo_app && ../.venv/bin/python app.py`), upload to Google Drive, submit.

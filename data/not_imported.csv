@@ -1,0 +1,12 @@
+original_name,reason
+square_b2_01_03.png,"kite shape (two pairs of unequal sides), not a square"
+square_b2_04_02.png,"irregular four-sided shape, not a square"
+square_b2_04_17.png,"trapezoid, not a square"
+square_b2_09_09.png,"irregular four-sided shape, not a square"
+square_b3_01_01.png,"irregular four-sided shape, not a square"
+square_b3_01_05.png,"irregular four-sided shape (trapezoid-like), not a square"
+square_b3_01_10.png,"irregular four-sided shape, not a square"
+square_b3_02_10.png,"trapezoid, not a square"
+circle_b2_04_05.png,"extremely flat ellipse, reads as a line rather than a circle"
+circle_b2_04_18.png,"extremely flat ellipse, reads as a line rather than a circle"
+square_b2_01_14.png,"small square with a stray pen mark in the cut-out; preprocessing crops the mark together with the shape"

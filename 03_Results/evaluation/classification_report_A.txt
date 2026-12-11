@@ -1,10 +1,10 @@
               precision    recall  f1-score   support
 
-      circle      1.000     1.000     1.000         6
-      square      1.000     1.000     1.000         6
-    triangle      1.000     1.000     1.000         6
-        star      1.000     1.000     1.000         5
+      circle      1.000     0.938     0.968        16
+      square      1.000     0.929     0.963        14
+    triangle      0.875     1.000     0.933        14
+        star      1.000     1.000     1.000        14
 
-    accuracy                          1.000        23
-   macro avg      1.000     1.000     1.000        23
-weighted avg      1.000     1.000     1.000        23
+    accuracy                          0.966        58
+   macro avg      0.969     0.967     0.966        58
+weighted avg      0.970     0.966     0.966        58

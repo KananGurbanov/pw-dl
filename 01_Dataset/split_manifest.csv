@@ -1,151 +1,395 @@
-filename,class,session,split
-s1_circle_01.png,circle,s1,val
-s1_circle_02.png,circle,s1,test
-s1_circle_03.png,circle,s1,test
-s1_circle_04.png,circle,s1,train
-s1_circle_05.png,circle,s1,train
-s1_circle_06.png,circle,s1,train
-s1_circle_07.png,circle,s1,train
-s1_circle_08.png,circle,s1,train
-s1_circle_09.png,circle,s1,test
-s1_circle_10.png,circle,s1,train
-s1_circle_11.png,circle,s1,train
-s1_circle_12.png,circle,s1,train
-s1_circle_13.png,circle,s1,val
-s1_circle_14.png,circle,s1,test
-s1_circle_15.png,circle,s1,val
-s1_circle_16.png,circle,s1,val
-s1_circle_17.png,circle,s1,train
-s1_circle_18.png,circle,s1,val
-s1_circle_19.png,circle,s1,train
-s1_circle_20.png,circle,s1,train
-s1_circle_21.png,circle,s1,train
-s1_circle_22.png,circle,s1,train
-s1_circle_23.png,circle,s1,train
-s1_circle_24.png,circle,s1,train
-s1_circle_25.png,circle,s1,train
-s1_circle_26.png,circle,s1,train
-s1_circle_27.png,circle,s1,train
-s1_circle_28.png,circle,s1,train
-s1_circle_29.png,circle,s1,train
-s1_circle_30.png,circle,s1,train
-s1_circle_31.png,circle,s1,train
-s1_circle_32.png,circle,s1,train
-s1_circle_33.png,circle,s1,train
-s1_circle_34.png,circle,s1,test
-s1_circle_35.png,circle,s1,val
-s1_circle_36.png,circle,s1,train
-s1_circle_37.png,circle,s1,train
-s1_circle_38.png,circle,s1,train
-s1_circle_39.png,circle,s1,test
-s1_circle_40.png,circle,s1,train
-s1_square_01.png,square,s1,train
-s1_square_02.png,square,s1,train
-s1_square_03.png,square,s1,test
-s1_square_04.png,square,s1,val
-s1_square_05.png,square,s1,train
-s1_square_06.png,square,s1,train
-s1_square_07.png,square,s1,train
-s1_square_08.png,square,s1,train
-s1_square_09.png,square,s1,train
-s1_square_10.png,square,s1,train
-s1_square_11.png,square,s1,train
-s1_square_12.png,square,s1,test
-s1_square_13.png,square,s1,train
-s1_square_14.png,square,s1,train
-s1_square_15.png,square,s1,val
-s1_square_16.png,square,s1,train
-s1_square_17.png,square,s1,test
-s1_square_18.png,square,s1,train
-s1_square_19.png,square,s1,train
-s1_square_20.png,square,s1,val
-s1_square_21.png,square,s1,val
-s1_square_22.png,square,s1,train
-s1_square_23.png,square,s1,train
-s1_square_24.png,square,s1,test
-s1_square_25.png,square,s1,train
-s1_square_26.png,square,s1,train
-s1_square_27.png,square,s1,train
-s1_square_28.png,square,s1,train
-s1_square_29.png,square,s1,train
-s1_square_30.png,square,s1,train
-s1_square_31.png,square,s1,val
-s1_square_32.png,square,s1,train
-s1_square_33.png,square,s1,test
-s1_square_34.png,square,s1,train
-s1_square_35.png,square,s1,test
-s1_square_36.png,square,s1,train
-s1_triangle_01.png,triangle,s1,train
-s1_triangle_02.png,triangle,s1,val
-s1_triangle_03.png,triangle,s1,excluded
-s1_triangle_04.png,triangle,s1,train
-s1_triangle_05.png,triangle,s1,val
-s1_triangle_06.png,triangle,s1,train
-s1_triangle_07.png,triangle,s1,test
-s1_triangle_08.png,triangle,s1,train
-s1_triangle_09.png,triangle,s1,test
-s1_triangle_10.png,triangle,s1,train
-s1_triangle_11.png,triangle,s1,train
-s1_triangle_12.png,triangle,s1,train
-s1_triangle_13.png,triangle,s1,train
-s1_triangle_14.png,triangle,s1,train
-s1_triangle_15.png,triangle,s1,val
-s1_triangle_16.png,triangle,s1,train
-s1_triangle_17.png,triangle,s1,train
-s1_triangle_18.png,triangle,s1,train
-s1_triangle_19.png,triangle,s1,val
-s1_triangle_20.png,triangle,s1,train
-s1_triangle_21.png,triangle,s1,train
-s1_triangle_22.png,triangle,s1,train
-s1_triangle_23.png,triangle,s1,train
-s1_triangle_24.png,triangle,s1,test
-s1_triangle_25.png,triangle,s1,test
-s1_triangle_26.png,triangle,s1,train
-s1_triangle_27.png,triangle,s1,train
-s1_triangle_28.png,triangle,s1,test
-s1_triangle_29.png,triangle,s1,train
-s1_triangle_30.png,triangle,s1,train
-s1_triangle_31.png,triangle,s1,train
-s1_triangle_32.png,triangle,s1,train
-s1_triangle_33.png,triangle,s1,val
-s1_triangle_34.png,triangle,s1,test
-s1_triangle_35.png,triangle,s1,train
-s1_triangle_36.png,triangle,s1,train
-s1_triangle_37.png,triangle,s1,train
-s1_star_01.png,star,s1,train
-s1_star_02.png,star,s1,val
-s1_star_03.png,star,s1,train
-s1_star_04.png,star,s1,train
-s1_star_05.png,star,s1,train
-s1_star_06.png,star,s1,test
-s1_star_07.png,star,s1,train
-s1_star_08.png,star,s1,train
-s1_star_09.png,star,s1,train
-s1_star_10.png,star,s1,test
-s1_star_11.png,star,s1,train
-s1_star_12.png,star,s1,train
-s1_star_13.png,star,s1,val
-s1_star_14.png,star,s1,val
-s1_star_15.png,star,s1,train
-s1_star_16.png,star,s1,train
-s1_star_17.png,star,s1,train
-s1_star_18.png,star,s1,train
-s1_star_19.png,star,s1,train
-s1_star_20.png,star,s1,val
-s1_star_21.png,star,s1,train
-s1_star_22.png,star,s1,test
-s1_star_23.png,star,s1,train
-s1_star_24.png,star,s1,test
-s1_star_25.png,star,s1,train
-s1_star_26.png,star,s1,train
-s1_star_27.png,star,s1,train
-s1_star_28.png,star,s1,train
-s1_star_29.png,star,s1,test
-s1_star_30.png,star,s1,val
-s1_star_31.png,star,s1,train
-s1_star_32.png,star,s1,train
-s1_star_33.png,star,s1,train
-s1_star_34.png,star,s1,val
-s1_star_35.png,star,s1,train
-s1_star_36.png,star,s1,train
-s1_star_37.png,star,s1,train
+filename,class,session,sheet,split
+s1_circle_01.png,circle,s1,,train
+s1_circle_02.png,circle,s1,,train
+s1_circle_03.png,circle,s1,,train
+s1_circle_04.png,circle,s1,,train
+s1_circle_05.png,circle,s1,,train
+s1_circle_06.png,circle,s1,,train
+s1_circle_07.png,circle,s1,,train
+s1_circle_08.png,circle,s1,,train
+s1_circle_09.png,circle,s1,,train
+s1_circle_10.png,circle,s1,,train
+s1_circle_11.png,circle,s1,,train
+s1_circle_12.png,circle,s1,,train
+s1_circle_13.png,circle,s1,,train
+s1_circle_14.png,circle,s1,,train
+s1_circle_15.png,circle,s1,,train
+s1_circle_16.png,circle,s1,,train
+s1_circle_17.png,circle,s1,,train
+s1_circle_18.png,circle,s1,,train
+s1_circle_19.png,circle,s1,,train
+s1_circle_20.png,circle,s1,,train
+s1_circle_21.png,circle,s1,,train
+s1_circle_22.png,circle,s1,,train
+s1_circle_23.png,circle,s1,,train
+s1_circle_24.png,circle,s1,,train
+s1_circle_25.png,circle,s1,,train
+s1_circle_26.png,circle,s1,,train
+s1_circle_27.png,circle,s1,,train
+s1_circle_28.png,circle,s1,,train
+s1_circle_29.png,circle,s1,,train
+s1_circle_30.png,circle,s1,,train
+s1_circle_31.png,circle,s1,,train
+s1_circle_32.png,circle,s1,,train
+s1_circle_33.png,circle,s1,,train
+s1_circle_34.png,circle,s1,,train
+s1_circle_35.png,circle,s1,,train
+s1_circle_36.png,circle,s1,,train
+s1_circle_37.png,circle,s1,,train
+s1_circle_38.png,circle,s1,,train
+s1_circle_39.png,circle,s1,,train
+s1_circle_40.png,circle,s1,,train
+s2_circle_100.png,circle,s2,sheet b2-12,train
+s2_circle_101.png,circle,s2,sheet b2-12,train
+s2_circle_41.png,circle,s2,sheet b2-01,train
+s2_circle_42.png,circle,s2,sheet b2-01,train
+s2_circle_43.png,circle,s2,sheet b2-01,train
+s2_circle_44.png,circle,s2,sheet b2-01,train
+s2_circle_45.png,circle,s2,sheet b2-02,train
+s2_circle_46.png,circle,s2,sheet b2-02,train
+s2_circle_47.png,circle,s2,sheet b2-02,train
+s2_circle_48.png,circle,s2,sheet b2-03,train
+s2_circle_49.png,circle,s2,sheet b2-03,train
+s2_circle_50.png,circle,s2,sheet b2-03,train
+s2_circle_51.png,circle,s2,sheet b2-03,train
+s2_circle_52.png,circle,s2,sheet b2-04,train
+s2_circle_53.png,circle,s2,sheet b2-04,train
+s2_circle_54.png,circle,s2,sheet b2-04,train
+s2_circle_55.png,circle,s2,sheet b2-04,train
+s2_circle_56.png,circle,s2,sheet b2-05,val
+s2_circle_57.png,circle,s2,sheet b2-05,val
+s2_circle_58.png,circle,s2,sheet b2-05,val
+s2_circle_59.png,circle,s2,sheet b2-05,val
+s2_circle_60.png,circle,s2,sheet b2-05,val
+s2_circle_61.png,circle,s2,sheet b2-05,val
+s2_circle_62.png,circle,s2,sheet b2-05,val
+s2_circle_63.png,circle,s2,sheet b2-05,val
+s2_circle_64.png,circle,s2,sheet b2-05,val
+s2_circle_65.png,circle,s2,sheet b2-05,val
+s2_circle_66.png,circle,s2,sheet b2-06,test
+s2_circle_67.png,circle,s2,sheet b2-06,test
+s2_circle_68.png,circle,s2,sheet b2-06,test
+s2_circle_69.png,circle,s2,sheet b2-07,test
+s2_circle_70.png,circle,s2,sheet b2-07,test
+s2_circle_71.png,circle,s2,sheet b2-07,test
+s2_circle_72.png,circle,s2,sheet b2-07,test
+s2_circle_73.png,circle,s2,sheet b2-08,test
+s2_circle_74.png,circle,s2,sheet b2-08,test
+s2_circle_75.png,circle,s2,sheet b2-08,test
+s2_circle_76.png,circle,s2,sheet b2-08,test
+s2_circle_77.png,circle,s2,sheet b2-08,test
+s2_circle_78.png,circle,s2,sheet b2-08,test
+s2_circle_79.png,circle,s2,sheet b2-08,test
+s2_circle_80.png,circle,s2,sheet b2-08,test
+s2_circle_81.png,circle,s2,sheet b2-08,test
+s2_circle_82.png,circle,s2,sheet b2-09,train
+s2_circle_83.png,circle,s2,sheet b2-09,train
+s2_circle_84.png,circle,s2,sheet b2-09,train
+s2_circle_85.png,circle,s2,sheet b2-09,train
+s2_circle_86.png,circle,s2,sheet b2-10,train
+s2_circle_87.png,circle,s2,sheet b2-10,train
+s2_circle_88.png,circle,s2,sheet b2-10,train
+s2_circle_89.png,circle,s2,sheet b2-11,val
+s2_circle_90.png,circle,s2,sheet b2-11,val
+s2_circle_91.png,circle,s2,sheet b2-11,val
+s2_circle_92.png,circle,s2,sheet b2-12,train
+s2_circle_93.png,circle,s2,sheet b2-12,train
+s2_circle_94.png,circle,s2,sheet b2-12,train
+s2_circle_95.png,circle,s2,sheet b2-12,train
+s2_circle_96.png,circle,s2,sheet b2-12,train
+s2_circle_97.png,circle,s2,sheet b2-12,train
+s2_circle_98.png,circle,s2,sheet b2-12,train
+s2_circle_99.png,circle,s2,sheet b2-12,train
+s3_circle_102.png,circle,s3,sheet b3-01,val
+s3_circle_103.png,circle,s3,sheet b3-01,val
+s3_circle_104.png,circle,s3,sheet b3-01,val
+s3_circle_105.png,circle,s3,sheet b3-01,val
+s3_circle_106.png,circle,s3,sheet b3-02,train
+s3_circle_107.png,circle,s3,sheet b3-02,train
+s3_circle_108.png,circle,s3,sheet b3-02,train
+s1_square_01.png,square,s1,,train
+s1_square_02.png,square,s1,,train
+s1_square_03.png,square,s1,,train
+s1_square_04.png,square,s1,,train
+s1_square_05.png,square,s1,,train
+s1_square_06.png,square,s1,,train
+s1_square_07.png,square,s1,,train
+s1_square_08.png,square,s1,,train
+s1_square_09.png,square,s1,,train
+s1_square_10.png,square,s1,,train
+s1_square_11.png,square,s1,,train
+s1_square_12.png,square,s1,,train
+s1_square_13.png,square,s1,,train
+s1_square_14.png,square,s1,,train
+s1_square_15.png,square,s1,,train
+s1_square_16.png,square,s1,,train
+s1_square_17.png,square,s1,,train
+s1_square_18.png,square,s1,,train
+s1_square_19.png,square,s1,,train
+s1_square_20.png,square,s1,,train
+s1_square_21.png,square,s1,,train
+s1_square_22.png,square,s1,,train
+s1_square_23.png,square,s1,,train
+s1_square_24.png,square,s1,,train
+s1_square_25.png,square,s1,,train
+s1_square_26.png,square,s1,,train
+s1_square_27.png,square,s1,,train
+s1_square_28.png,square,s1,,train
+s1_square_29.png,square,s1,,train
+s1_square_30.png,square,s1,,train
+s1_square_31.png,square,s1,,train
+s1_square_32.png,square,s1,,train
+s1_square_33.png,square,s1,,train
+s1_square_34.png,square,s1,,train
+s1_square_35.png,square,s1,,train
+s1_square_36.png,square,s1,,train
+s2_square_37.png,square,s2,sheet b2-01,train
+s2_square_38.png,square,s2,sheet b2-02,train
+s2_square_39.png,square,s2,sheet b2-02,train
+s2_square_40.png,square,s2,sheet b2-03,train
+s2_square_41.png,square,s2,sheet b2-03,train
+s2_square_42.png,square,s2,sheet b2-03,train
+s2_square_43.png,square,s2,sheet b2-03,train
+s2_square_44.png,square,s2,sheet b2-04,train
+s2_square_45.png,square,s2,sheet b2-04,train
+s2_square_46.png,square,s2,sheet b2-04,train
+s2_square_47.png,square,s2,sheet b2-05,val
+s2_square_48.png,square,s2,sheet b2-05,val
+s2_square_49.png,square,s2,sheet b2-05,val
+s2_square_50.png,square,s2,sheet b2-05,val
+s2_square_51.png,square,s2,sheet b2-05,val
+s2_square_52.png,square,s2,sheet b2-05,val
+s2_square_53.png,square,s2,sheet b2-05,val
+s2_square_54.png,square,s2,sheet b2-05,val
+s2_square_55.png,square,s2,sheet b2-05,val
+s2_square_56.png,square,s2,sheet b2-06,test
+s2_square_57.png,square,s2,sheet b2-06,test
+s2_square_58.png,square,s2,sheet b2-06,test
+s2_square_59.png,square,s2,sheet b2-07,test
+s2_square_60.png,square,s2,sheet b2-07,test
+s2_square_61.png,square,s2,sheet b2-07,test
+s2_square_62.png,square,s2,sheet b2-07,test
+s2_square_63.png,square,s2,sheet b2-08,test
+s2_square_64.png,square,s2,sheet b2-08,test
+s2_square_65.png,square,s2,sheet b2-08,test
+s2_square_66.png,square,s2,sheet b2-08,test
+s2_square_67.png,square,s2,sheet b2-08,test
+s2_square_68.png,square,s2,sheet b2-08,test
+s2_square_69.png,square,s2,sheet b2-08,test
+s2_square_70.png,square,s2,sheet b2-09,train
+s2_square_71.png,square,s2,sheet b2-09,train
+s2_square_72.png,square,s2,sheet b2-10,train
+s2_square_73.png,square,s2,sheet b2-10,train
+s2_square_74.png,square,s2,sheet b2-10,train
+s2_square_75.png,square,s2,sheet b2-10,train
+s2_square_76.png,square,s2,sheet b2-11,val
+s2_square_77.png,square,s2,sheet b2-11,val
+s2_square_78.png,square,s2,sheet b2-11,val
+s2_square_79.png,square,s2,sheet b2-11,val
+s2_square_80.png,square,s2,sheet b2-12,train
+s2_square_81.png,square,s2,sheet b2-12,train
+s2_square_82.png,square,s2,sheet b2-12,train
+s2_square_83.png,square,s2,sheet b2-12,train
+s2_square_84.png,square,s2,sheet b2-12,train
+s2_square_85.png,square,s2,sheet b2-12,train
+s2_square_86.png,square,s2,sheet b2-12,train
+s2_square_87.png,square,s2,sheet b2-12,train
+s2_square_88.png,square,s2,sheet b2-12,train
+s2_square_89.png,square,s2,sheet b2-12,train
+s3_square_90.png,square,s3,sheet b3-01,val
+s3_square_91.png,square,s3,sheet b3-02,train
+s3_square_92.png,square,s3,sheet b3-02,train
+s1_triangle_01.png,triangle,s1,,train
+s1_triangle_02.png,triangle,s1,,train
+s1_triangle_03.png,triangle,s1,,excluded
+s1_triangle_04.png,triangle,s1,,train
+s1_triangle_05.png,triangle,s1,,train
+s1_triangle_06.png,triangle,s1,,train
+s1_triangle_07.png,triangle,s1,,train
+s1_triangle_08.png,triangle,s1,,train
+s1_triangle_09.png,triangle,s1,,train
+s1_triangle_10.png,triangle,s1,,train
+s1_triangle_11.png,triangle,s1,,train
+s1_triangle_12.png,triangle,s1,,train
+s1_triangle_13.png,triangle,s1,,train
+s1_triangle_14.png,triangle,s1,,train
+s1_triangle_15.png,triangle,s1,,train
+s1_triangle_16.png,triangle,s1,,train
+s1_triangle_17.png,triangle,s1,,train
+s1_triangle_18.png,triangle,s1,,train
+s1_triangle_19.png,triangle,s1,,train
+s1_triangle_20.png,triangle,s1,,train
+s1_triangle_21.png,triangle,s1,,train
+s1_triangle_22.png,triangle,s1,,train
+s1_triangle_23.png,triangle,s1,,train
+s1_triangle_24.png,triangle,s1,,train
+s1_triangle_25.png,triangle,s1,,train
+s1_triangle_26.png,triangle,s1,,train
+s1_triangle_27.png,triangle,s1,,train
+s1_triangle_28.png,triangle,s1,,train
+s1_triangle_29.png,triangle,s1,,train
+s1_triangle_30.png,triangle,s1,,train
+s1_triangle_31.png,triangle,s1,,train
+s1_triangle_32.png,triangle,s1,,train
+s1_triangle_33.png,triangle,s1,,train
+s1_triangle_34.png,triangle,s1,,train
+s1_triangle_35.png,triangle,s1,,train
+s1_triangle_36.png,triangle,s1,,train
+s1_triangle_37.png,triangle,s1,,train
+s2_triangle_38.png,triangle,s2,sheet b2-01,train
+s2_triangle_39.png,triangle,s2,sheet b2-01,train
+s2_triangle_40.png,triangle,s2,sheet b2-01,train
+s2_triangle_41.png,triangle,s2,sheet b2-01,train
+s2_triangle_42.png,triangle,s2,sheet b2-02,train
+s2_triangle_43.png,triangle,s2,sheet b2-02,train
+s2_triangle_44.png,triangle,s2,sheet b2-02,train
+s2_triangle_45.png,triangle,s2,sheet b2-02,excluded
+s2_triangle_46.png,triangle,s2,sheet b2-03,train
+s2_triangle_47.png,triangle,s2,sheet b2-03,train
+s2_triangle_48.png,triangle,s2,sheet b2-03,train
+s2_triangle_49.png,triangle,s2,sheet b2-03,train
+s2_triangle_50.png,triangle,s2,sheet b2-04,train
+s2_triangle_51.png,triangle,s2,sheet b2-04,train
+s2_triangle_52.png,triangle,s2,sheet b2-04,train
+s2_triangle_53.png,triangle,s2,sheet b2-04,train
+s2_triangle_54.png,triangle,s2,sheet b2-04,train
+s2_triangle_55.png,triangle,s2,sheet b2-05,val
+s2_triangle_56.png,triangle,s2,sheet b2-05,val
+s2_triangle_57.png,triangle,s2,sheet b2-05,val
+s2_triangle_58.png,triangle,s2,sheet b2-05,val
+s2_triangle_59.png,triangle,s2,sheet b2-05,val
+s2_triangle_60.png,triangle,s2,sheet b2-05,val
+s2_triangle_61.png,triangle,s2,sheet b2-05,val
+s2_triangle_62.png,triangle,s2,sheet b2-05,val
+s2_triangle_63.png,triangle,s2,sheet b2-05,val
+s2_triangle_64.png,triangle,s2,sheet b2-06,test
+s2_triangle_65.png,triangle,s2,sheet b2-06,test
+s2_triangle_66.png,triangle,s2,sheet b2-06,test
+s2_triangle_67.png,triangle,s2,sheet b2-07,test
+s2_triangle_68.png,triangle,s2,sheet b2-07,test
+s2_triangle_69.png,triangle,s2,sheet b2-07,test
+s2_triangle_70.png,triangle,s2,sheet b2-07,test
+s2_triangle_71.png,triangle,s2,sheet b2-08,test
+s2_triangle_72.png,triangle,s2,sheet b2-08,test
+s2_triangle_73.png,triangle,s2,sheet b2-08,test
+s2_triangle_74.png,triangle,s2,sheet b2-08,test
+s2_triangle_75.png,triangle,s2,sheet b2-08,test
+s2_triangle_76.png,triangle,s2,sheet b2-08,test
+s2_triangle_77.png,triangle,s2,sheet b2-08,test
+s2_triangle_78.png,triangle,s2,sheet b2-09,train
+s2_triangle_79.png,triangle,s2,sheet b2-09,train
+s2_triangle_80.png,triangle,s2,sheet b2-09,train
+s2_triangle_81.png,triangle,s2,sheet b2-09,train
+s2_triangle_82.png,triangle,s2,sheet b2-10,train
+s2_triangle_83.png,triangle,s2,sheet b2-10,train
+s2_triangle_84.png,triangle,s2,sheet b2-11,val
+s2_triangle_85.png,triangle,s2,sheet b2-11,val
+s2_triangle_86.png,triangle,s2,sheet b2-12,train
+s2_triangle_87.png,triangle,s2,sheet b2-12,train
+s2_triangle_88.png,triangle,s2,sheet b2-12,train
+s2_triangle_89.png,triangle,s2,sheet b2-12,train
+s2_triangle_90.png,triangle,s2,sheet b2-12,train
+s2_triangle_91.png,triangle,s2,sheet b2-12,train
+s2_triangle_92.png,triangle,s2,sheet b2-12,train
+s2_triangle_93.png,triangle,s2,sheet b2-12,train
+s2_triangle_94.png,triangle,s2,sheet b2-12,train
+s3_triangle_100.png,triangle,s3,sheet b3-02,train
+s3_triangle_101.png,triangle,s3,sheet b3-02,train
+s3_triangle_95.png,triangle,s3,sheet b3-01,val
+s3_triangle_96.png,triangle,s3,sheet b3-01,val
+s3_triangle_97.png,triangle,s3,sheet b3-01,val
+s3_triangle_98.png,triangle,s3,sheet b3-01,val
+s3_triangle_99.png,triangle,s3,sheet b3-02,train
+s1_star_01.png,star,s1,,train
+s1_star_02.png,star,s1,,train
+s1_star_03.png,star,s1,,train
+s1_star_04.png,star,s1,,train
+s1_star_05.png,star,s1,,train
+s1_star_06.png,star,s1,,train
+s1_star_07.png,star,s1,,train
+s1_star_08.png,star,s1,,train
+s1_star_09.png,star,s1,,train
+s1_star_10.png,star,s1,,train
+s1_star_11.png,star,s1,,train
+s1_star_12.png,star,s1,,train
+s1_star_13.png,star,s1,,train
+s1_star_14.png,star,s1,,train
+s1_star_15.png,star,s1,,train
+s1_star_16.png,star,s1,,train
+s1_star_17.png,star,s1,,train
+s1_star_18.png,star,s1,,train
+s1_star_19.png,star,s1,,train
+s1_star_20.png,star,s1,,train
+s1_star_21.png,star,s1,,train
+s1_star_22.png,star,s1,,train
+s1_star_23.png,star,s1,,train
+s1_star_24.png,star,s1,,train
+s1_star_25.png,star,s1,,train
+s1_star_26.png,star,s1,,train
+s1_star_27.png,star,s1,,train
+s1_star_28.png,star,s1,,train
+s1_star_29.png,star,s1,,train
+s1_star_30.png,star,s1,,train
+s1_star_31.png,star,s1,,train
+s1_star_32.png,star,s1,,train
+s1_star_33.png,star,s1,,train
+s1_star_34.png,star,s1,,train
+s1_star_35.png,star,s1,,train
+s1_star_36.png,star,s1,,train
+s1_star_37.png,star,s1,,train
+s2_star_38.png,star,s2,sheet b2-01,train
+s2_star_39.png,star,s2,sheet b2-01,train
+s2_star_40.png,star,s2,sheet b2-01,train
+s2_star_41.png,star,s2,sheet b2-02,train
+s2_star_42.png,star,s2,sheet b2-02,train
+s2_star_43.png,star,s2,sheet b2-02,train
+s2_star_44.png,star,s2,sheet b2-03,train
+s2_star_45.png,star,s2,sheet b2-03,train
+s2_star_46.png,star,s2,sheet b2-03,train
+s2_star_47.png,star,s2,sheet b2-03,train
+s2_star_48.png,star,s2,sheet b2-04,train
+s2_star_49.png,star,s2,sheet b2-04,train
+s2_star_50.png,star,s2,sheet b2-04,train
+s2_star_51.png,star,s2,sheet b2-05,val
+s2_star_52.png,star,s2,sheet b2-05,val
+s2_star_53.png,star,s2,sheet b2-05,val
+s2_star_54.png,star,s2,sheet b2-05,val
+s2_star_55.png,star,s2,sheet b2-05,val
+s2_star_56.png,star,s2,sheet b2-05,val
+s2_star_57.png,star,s2,sheet b2-05,val
+s2_star_58.png,star,s2,sheet b2-05,val
+s2_star_59.png,star,s2,sheet b2-05,val
+s2_star_60.png,star,s2,sheet b2-05,val
+s2_star_61.png,star,s2,sheet b2-06,test
+s2_star_62.png,star,s2,sheet b2-06,test
+s2_star_63.png,star,s2,sheet b2-06,test
+s2_star_64.png,star,s2,sheet b2-07,test
+s2_star_65.png,star,s2,sheet b2-07,test
+s2_star_66.png,star,s2,sheet b2-07,test
+s2_star_67.png,star,s2,sheet b2-07,test
+s2_star_68.png,star,s2,sheet b2-08,test
+s2_star_69.png,star,s2,sheet b2-08,test
+s2_star_70.png,star,s2,sheet b2-08,test
+s2_star_71.png,star,s2,sheet b2-08,test
+s2_star_72.png,star,s2,sheet b2-08,test
+s2_star_73.png,star,s2,sheet b2-08,test
+s2_star_74.png,star,s2,sheet b2-08,test
+s2_star_75.png,star,s2,sheet b2-09,train
+s2_star_76.png,star,s2,sheet b2-09,train
+s2_star_77.png,star,s2,sheet b2-10,train
+s2_star_78.png,star,s2,sheet b2-11,val
+s2_star_79.png,star,s2,sheet b2-12,train
+s2_star_80.png,star,s2,sheet b2-12,train
+s2_star_81.png,star,s2,sheet b2-12,train
+s2_star_82.png,star,s2,sheet b2-12,train
+s2_star_83.png,star,s2,sheet b2-12,train
+s2_star_84.png,star,s2,sheet b2-12,train
+s2_star_85.png,star,s2,sheet b2-12,train
+s2_star_86.png,star,s2,sheet b2-12,train
+s2_star_87.png,star,s2,sheet b2-12,train
+s3_star_88.png,star,s3,sheet b3-01,val
+s3_star_89.png,star,s3,sheet b3-01,val
+s3_star_90.png,star,s3,sheet b3-01,val
+s3_star_91.png,star,s3,sheet b3-02,train
+s3_star_92.png,star,s3,sheet b3-02,train
+s3_star_93.png,star,s3,sheet b3-02,train

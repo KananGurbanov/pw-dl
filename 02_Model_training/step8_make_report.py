@@ -99,7 +99,8 @@ def main():
     w(f"**Collection.** We photographed **{n_total} original drawings** (limit 400) "
       + (f"in a single capture session ({sessions[0]}). " if len(sessions) == 1 else
          f"in {len(sessions)} capture sessions ({', '.join(sessions)}). ")
-      + "Every image shows exactly one shape and is labelled by its folder; the filename prefix `sX_` records the session.")
+      + "Every image shows exactly one shape and is labelled by its folder; the filename prefix `sX_` records the session"
+      + (" and `data/import_log.csv` records the original cut-out name, including the sheet it came from." if split["mode"] == "sheet" else "."))
     w("")
     w("> **TODO (us):** describe each session in one line: paper (white / sticky notes), pens/markers, lighting, phone, "
       "who drew, and how much size/rotation/stroke variation we used.")
@@ -122,6 +123,16 @@ def main():
     for r in excl_reasons:
         w(f"- `{r['filename']}`: {r.get('reason', '')}")
     w("")
+    ni_file = ROOT / "data" / "not_imported.csv"
+    if ni_file.exists():
+        ni = list(csv.DictReader(open(ni_file)))
+        w(f"Before import, we also left out **{len(ni)}** cut-outs that clearly did not show their class (listed with "
+          "reasons in `data/not_imported.csv`; they are not counted in the totals above). Borderline drawings that a person "
+          "would still call that shape (rectangles, mild ellipses, thin triangles, squares drawn as diamonds) were kept:")
+        w("")
+        for r in ni:
+            w(f"- `{r['original_name']}`: {r['reason']}")
+        w("")
     fr = split["fractions"]
     if split["mode"] == "image":
         w(f"**Split (before any augmentation or generation).** Target {'/'.join(str(int(100 * t)) for t in SPLIT['target'])}. "
@@ -130,6 +141,15 @@ def main():
           "near-duplicates were checked and excluded first, and the remaining drawings were split per class at random "
           f"with a fixed seed ({split.get('seed')}), which keeps the classes balanced. No drawing appears in two splits. "
           f"Resulting split: {fr[0]:.0%} / {fr[1]:.0%} / {fr[2]:.0%}:")
+    elif split["mode"] == "sheet":
+        n_sheets = sum(1 for g in split["assignment"] if g.startswith("sheet"))
+        whole = sorted(g for g in split["assignment"] if not g.startswith("sheet"))
+        w(f"**Split (before any augmentation or generation).** Target {'/'.join(str(int(100 * t)) for t in SPLIT['target'])}. "
+          f"Most drawings were drawn many to a page and cut out of a photo of the page ({n_sheets} sheets); drawings on one "
+          "sheet share paper, pen, light and photo, so **every sheet goes to exactly one split**"
+          + (f", and session(s) without sheet information ({', '.join(whole)}) stay whole" if whole else "")
+          + ". The test set therefore contains only sheets the models never saw. Sheets were assigned by exhaustive "
+          f"search so that every class is as close as possible to the target: {fr[0]:.0%} / {fr[1]:.0%} / {fr[2]:.0%}:")
     else:
         w(f"**Split (before any augmentation or generation).** Target {'/'.join(str(int(100 * t)) for t in SPLIT['target'])}. "
         "To prevent leakage we never split by random image. "
@@ -300,6 +320,9 @@ def main():
         w("- All drawings come from one session (same pens, paper and lighting in train and test), so the test score "
           "measures recognition of new drawings, not robustness to new capture conditions. New photos taken elsewhere "
           "(e.g. the instructor's) may be harder.")
+    elif split["mode"] == "sheet":
+        w("- Test sheets are unseen, but all sessions were drawn by us with similar pens and paper within a few days, so "
+          "photos taken in very different conditions (other people, other cameras, heavy shadows) may still be harder.")
     else:
         w(f"- Split mode `{split['mode']}`" + ("" if split["mode"] == "session" else
           ": sessions are shared between splits for different classes, so pen/paper/lighting styles can leak across splits") + ".")

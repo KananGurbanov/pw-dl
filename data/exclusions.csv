@@ -1,2 +1,3 @@
 filename,reason
 s1_triangle_03.png,"drawn as three separate strokes; after preprocessing it reads as an open four-cornered shape, not a recognisable triangle"
+s2_triangle_45.png,"drawn as three separate strokes whose ends do not meet (same case as s1_triangle_03); not a closed triangle"

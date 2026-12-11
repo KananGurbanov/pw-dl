@@ -24,16 +24,16 @@
   },
   "data": {
     "train_real_per_class": {
-      "circle": 28,
-      "square": 25,
-      "triangle": 25,
-      "star": 26
+      "circle": 75,
+      "square": 64,
+      "triangle": 70,
+      "star": 65
     },
     "val_per_class": {
-      "circle": 6,
-      "square": 5,
-      "triangle": 5,
-      "star": 6
+      "circle": 17,
+      "square": 14,
+      "triangle": 15,
+      "star": 14
     },
     "train_synthetic_per_class": {
       "circle": 0,
@@ -54,43 +54,43 @@
   "per_seed": [
     {
       "seed": 42,
-      "best_epoch": 38,
-      "val_loss": 0.0068,
+      "best_epoch": 56,
+      "val_loss": 0.0086,
       "val_acc": 1.0,
       "val_macro_f1": 1.0,
-      "seconds": 17.7
+      "seconds": 16.6
     },
     {
       "seed": 43,
-      "best_epoch": 34,
-      "val_loss": 0.0237,
+      "best_epoch": 48,
+      "val_loss": 0.0035,
       "val_acc": 1.0,
       "val_macro_f1": 1.0,
-      "seconds": 18.4
+      "seconds": 16.3
     },
     {
       "seed": 44,
-      "best_epoch": 41,
-      "val_loss": 0.0193,
+      "best_epoch": 54,
+      "val_loss": 0.0131,
       "val_acc": 1.0,
       "val_macro_f1": 1.0,
-      "seconds": 16.8
+      "seconds": 16.6
     },
     {
       "seed": 45,
-      "best_epoch": 31,
-      "val_loss": 0.0044,
+      "best_epoch": 56,
+      "val_loss": 0.0073,
       "val_acc": 1.0,
       "val_macro_f1": 1.0,
-      "seconds": 16.2
+      "seconds": 17.0
     },
     {
       "seed": 46,
-      "best_epoch": 33,
-      "val_loss": 0.0262,
-      "val_acc": 1.0,
-      "val_macro_f1": 1.0,
-      "seconds": 19.5
+      "best_epoch": 58,
+      "val_loss": 0.0259,
+      "val_acc": 0.9833,
+      "val_macro_f1": 0.9836,
+      "seconds": 16.9
     }
   ]
 }

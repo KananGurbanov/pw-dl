@@ -1,6 +1,6 @@
-class,s1,total
-circle,40,40
-square,36,36
-triangle,37,37
-star,37,37
-total,150,150
+class,s1,s2,s3,total
+circle,40,61,7,108
+square,36,53,3,92
+triangle,37,57,7,101
+star,37,50,6,93
+total,150,221,23,394

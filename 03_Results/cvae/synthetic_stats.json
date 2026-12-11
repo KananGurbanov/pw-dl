@@ -10,61 +10,61 @@
   },
   "per_class": {
     "circle": {
-      "real_train": 28,
-      "target": 28,
-      "candidates": 77,
-      "accepted": 28,
-      "acceptance_rate": 0.364,
+      "real_train": 75,
+      "target": 75,
+      "candidates": 133,
+      "accepted": 75,
+      "acceptance_rate": 0.564,
       "rejected": {
         "empty": 0,
-        "low_confidence": 21,
-        "wrong_class": 28,
+        "low_confidence": 31,
+        "wrong_class": 27,
         "near_copy": 0
       }
     },
     "square": {
-      "real_train": 25,
-      "target": 25,
-      "candidates": 43,
-      "accepted": 25,
-      "acceptance_rate": 0.581,
+      "real_train": 64,
+      "target": 64,
+      "candidates": 284,
+      "accepted": 64,
+      "acceptance_rate": 0.225,
       "rejected": {
         "empty": 0,
-        "low_confidence": 11,
-        "wrong_class": 7,
+        "low_confidence": 69,
+        "wrong_class": 151,
         "near_copy": 0
       }
     },
     "triangle": {
-      "real_train": 25,
-      "target": 25,
-      "candidates": 250,
-      "accepted": 9,
-      "acceptance_rate": 0.036,
+      "real_train": 70,
+      "target": 70,
+      "candidates": 344,
+      "accepted": 70,
+      "acceptance_rate": 0.203,
       "rejected": {
-        "empty": 1,
-        "low_confidence": 73,
-        "wrong_class": 167,
+        "empty": 0,
+        "low_confidence": 122,
+        "wrong_class": 152,
         "near_copy": 0
       }
     },
     "star": {
-      "real_train": 26,
-      "target": 26,
-      "candidates": 31,
-      "accepted": 26,
-      "acceptance_rate": 0.839,
+      "real_train": 65,
+      "target": 65,
+      "candidates": 75,
+      "accepted": 65,
+      "acceptance_rate": 0.867,
       "rejected": {
         "empty": 0,
-        "low_confidence": 2,
-        "wrong_class": 3,
+        "low_confidence": 6,
+        "wrong_class": 4,
         "near_copy": 0
       }
     }
   },
   "total": {
-    "real_train": 104,
-    "accepted": 88,
-    "candidates": 401
+    "real_train": 274,
+    "accepted": 274,
+    "candidates": 836
   }
 }

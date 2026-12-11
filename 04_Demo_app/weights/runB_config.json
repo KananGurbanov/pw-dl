@@ -24,22 +24,22 @@
   },
   "data": {
     "train_real_per_class": {
-      "circle": 28,
-      "square": 25,
-      "triangle": 25,
-      "star": 26
+      "circle": 75,
+      "square": 64,
+      "triangle": 70,
+      "star": 65
     },
     "val_per_class": {
-      "circle": 6,
-      "square": 5,
-      "triangle": 5,
-      "star": 6
+      "circle": 17,
+      "square": 14,
+      "triangle": 15,
+      "star": 14
     },
     "train_synthetic_per_class": {
-      "circle": 21,
-      "square": 12,
-      "triangle": 1,
-      "star": 9
+      "circle": 40,
+      "square": 46,
+      "triangle": 10,
+      "star": 16
     },
     "synthetic_settings": {
       "ratio": 1.0,
@@ -51,16 +51,16 @@
       "seed": 42
     },
     "synthetic_auto_accepted_per_class": {
-      "circle": 28,
-      "square": 25,
-      "triangle": 9,
-      "star": 26
+      "circle": 75,
+      "square": 64,
+      "triangle": 70,
+      "star": 65
     },
     "synthetic_rejected_by_eye_per_class": {
-      "circle": 7,
-      "square": 13,
-      "triangle": 8,
-      "star": 17
+      "circle": 35,
+      "square": 18,
+      "triangle": 60,
+      "star": 49
     }
   },
   "seeds": [
@@ -75,43 +75,43 @@
   "per_seed": [
     {
       "seed": 42,
-      "best_epoch": 41,
-      "val_loss": 0.0128,
-      "val_acc": 1.0,
-      "val_macro_f1": 1.0,
-      "seconds": 8.1
+      "best_epoch": 40,
+      "val_loss": 0.068,
+      "val_acc": 0.9667,
+      "val_macro_f1": 0.9674,
+      "seconds": 22.6
     },
     {
       "seed": 43,
-      "best_epoch": 36,
-      "val_loss": 0.0622,
-      "val_acc": 0.9545,
-      "val_macro_f1": 0.9545,
-      "seconds": 8.0
+      "best_epoch": 53,
+      "val_loss": 0.0429,
+      "val_acc": 0.9833,
+      "val_macro_f1": 0.9836,
+      "seconds": 21.8
     },
     {
       "seed": 44,
-      "best_epoch": 41,
-      "val_loss": 0.065,
-      "val_acc": 0.9545,
-      "val_macro_f1": 0.9545,
-      "seconds": 8.3
+      "best_epoch": 54,
+      "val_loss": 0.0532,
+      "val_acc": 0.9833,
+      "val_macro_f1": 0.9836,
+      "seconds": 21.3
     },
     {
       "seed": 45,
-      "best_epoch": 53,
-      "val_loss": 0.0047,
-      "val_acc": 1.0,
-      "val_macro_f1": 1.0,
-      "seconds": 8.4
+      "best_epoch": 59,
+      "val_loss": 0.0754,
+      "val_acc": 0.9833,
+      "val_macro_f1": 0.9836,
+      "seconds": 21.5
     },
     {
       "seed": 46,
-      "best_epoch": 31,
-      "val_loss": 0.0028,
-      "val_acc": 1.0,
-      "val_macro_f1": 1.0,
-      "seconds": 8.4
+      "best_epoch": 37,
+      "val_loss": 0.0627,
+      "val_acc": 0.9667,
+      "val_macro_f1": 0.9674,
+      "seconds": 23.6
     }
   ]
 }

@@ -6,17 +6,23 @@ Grouping:
                       (a sheet / capture batch is never divided, but sessions are shared across splits).
   * "auto" (default) uses "session" if some assignment lands within SPLIT['max_deviation'] of
     70/15/15 overall; otherwise "session_class". The choice is written to results/split/split_info.json.
+  * "sheet"         - used automatically when data/import_log.csv records the paper sheet each drawing was cut from
+                      (originals named <class>_b<batch>_<sheet>_<NN>): every sheet stays in one split, so the same
+                      paper, pen and photo never appear in two splits. Drawings without sheet information form one group
+                      per session. Groups are assigned to train/val/test by exhaustive search so that every class
+                      is as close as possible to 70/15/15.
   * "image"         - used automatically when there are fewer than 3 sessions (e.g. everything drawn in one
                       session): stratified random split by drawing, per class, with a fixed seed. Every image is a
                       separate drawing; near-duplicates must be excluded first (step 1 + data/exclusions.csv) so the
                       same drawing can never be in two splits.
 
 Excluded images (data/exclusions.csv) are kept in the manifest with split = "excluded".
-Writes data/split_manifest.csv (filename,class,session,split) and data/processed/<split>/<class>/*.png.
+Writes data/split_manifest.csv (filename,class,session,sheet,split) and data/processed/<split>/<class>/*.png.
 """
 import argparse
 import csv
 import json
+import re
 import shutil
 from collections import Counter, defaultdict
 from itertools import product
@@ -26,9 +32,50 @@ import cv2
 import numpy as np
 
 from common import CLASSES, PreprocessError, load_rgb, preprocess
-from config import EXCLUSIONS, FILENAME_RE, IMG_EXTS, MANIFEST, PROCESSED, RAW, RESULTS, SEED, SPLIT
+from config import EXCLUSIONS, FILENAME_RE, IMG_EXTS, MANIFEST, PROCESSED, RAW, RESULTS, ROOT, SEED, SPLIT
 
 SPLITS = ("train", "val", "test")
+IMPORT_LOG = ROOT / "data" / "import_log.csv"
+SHEET_RE = re.compile(r"_b(\d+)_(\d+)_\d+\.[a-z]+$", re.IGNORECASE)
+
+
+def sheet_of():
+    """{new filename: 'sheet <batch>-<sheet>'} from the import log, for drawings cut out of a photographed sheet."""
+    if not IMPORT_LOG.exists():
+        return {}
+    out = {}
+    for r in csv.DictReader(open(IMPORT_LOG)):
+        m = SHEET_RE.search(r["original_name"])
+        if m:
+            out[r["new_name"]] = f"sheet b{int(m.group(1))}-{int(m.group(2)):02d}"
+    return out
+
+
+def best_group_assignment(group_counts, target):
+    """group_counts {group: [n per class]}. Exhaustive search over train/val/test for every group; the score is the
+    squared deviation of every class's split fractions from the target. Every class must appear in every split."""
+    names = sorted(group_counts)
+    C = np.array([group_counts[g] for g in names], dtype=float)          # groups x classes
+    tot = C.sum(0)
+    n_vec = min(10, len(names))                                         # vectorise over the last n_vec groups
+    head, tail = names[:-n_vec] if n_vec < len(names) else [], names[-n_vec:]
+    Ch, Ct = C[:len(head)], C[len(head):]
+    tail_combos = np.array(list(product(range(3), repeat=len(tail))), dtype=np.int8)
+    tail_counts = np.stack([(tail_combos == s).astype(float) @ Ct for s in range(3)], 1)   # combos x 3 x classes
+    tgt = np.array(target)[None, :, None]
+    best = None
+    for hc in product(range(3), repeat=len(head)):
+        hcount = np.stack([np.array([hc[i] == s for i in range(len(head))], float) @ Ch if head else np.zeros(C.shape[1])
+                           for s in range(3)], 0)
+        counts = tail_counts + hcount[None]
+        score = (((counts / tot) - tgt) ** 2).sum((1, 2))
+        score[(counts == 0).any((1, 2))] = np.inf
+        i = int(score.argmin())
+        if best is None or score[i] < best[0]:
+            best = (float(score[i]), list(hc) + tail_combos[i].tolist())
+    if best is None or not np.isfinite(best[0]):
+        raise SystemExit("No sheet assignment puts every class in every split.")
+    return {g: SPLITS[s] for g, s in zip(names, best[1])}
 
 
 def best_assignment(group_sizes, target, need_all_splits=True):
@@ -51,7 +98,7 @@ def best_assignment(group_sizes, target, need_all_splits=True):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--group", choices=["auto", "session", "session_class", "image"], default=SPLIT["group"])
+    ap.add_argument("--group", choices=["auto", "sheet", "session", "session_class", "image"], default=SPLIT["group"])
     args = ap.parse_args()
 
     excluded = {}
@@ -77,7 +124,11 @@ def main():
     # ---- choose grouping
     mode = args.group
     info = {}
+    sheets = sheet_of()
+    group = {n: sheets.get(n, s) for n, _, s in items}     # sheet if known, else the whole session
     n_sessions = len({s for _, _, s in kept})
+    if mode == "auto" and sheets and len({group[n] for n, _, _ in kept}) >= 3:
+        mode = "sheet"
     if mode == "auto" and n_sessions < 3:
         mode = "image"
         info["reason"] = f"only {n_sessions} session(s): a session-level split is impossible, splitting by drawing"
@@ -111,7 +162,15 @@ def main():
             per_session[s].add(sp)
         if all(len(v) == 1 for v in per_session.values()):
             mode = "session"   # every class ended up with the same session -> split mapping
-    if mode == "image":
+    if mode == "sheet":
+        gc = defaultdict(lambda: [0] * len(CLASSES))
+        for n, c, _ in kept:
+            gc[group[n]][CLASSES.index(c)] += 1
+        g_assign = best_group_assignment(dict(gc), target)
+        file_split = {n: g_assign[group[n]] for n, _, _ in kept}
+        info["assignment"] = {g: sp for g, sp in sorted(g_assign.items())}
+        info["group_sizes"] = {g: dict(zip(CLASSES, v)) for g, v in sorted(gc.items())}
+    elif mode == "image":
         rng = np.random.default_rng(SEED)
         file_split = {}
         for c in CLASSES:
@@ -128,11 +187,11 @@ def main():
     info["mode"] = mode
 
     # ---- manifest
-    rows = [dict(filename=n, **{"class": c}, session=s,
+    rows = [dict(filename=n, **{"class": c}, session=s, sheet=sheets.get(n, ""),
                  split="excluded" if n in excluded else file_split[n]) for n, c, s in items]
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     with open(MANIFEST, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["filename", "class", "session", "split"])
+        w = csv.DictWriter(f, fieldnames=["filename", "class", "session", "sheet", "split"])
         w.writeheader()
         w.writerows(rows)
 
@@ -175,6 +234,13 @@ def main():
     if mode == "image":
         lines += ["", f"Split by drawing ({info.get('reason', 'requested')}): stratified per class, random with "
                       f"seed {SEED}. Every image is a different drawing; near-duplicates are excluded beforehand."]
+    elif mode == "sheet":
+        lines += ["", "Split by paper sheet: every sheet (and the whole of any session without sheet information) is in "
+                      "exactly one split.", "", "Group -> split assignment:", ""]
+        by_split = defaultdict(list)
+        for g, sp in info["assignment"].items():
+            by_split[sp].append(f"{g} ({sum(info['group_sizes'][g].values())})")
+        lines += [f"- **{sp}**: {', '.join(by_split[sp])}" for sp in SPLITS]
     else:
         lines += ["", "Session -> split assignment:", ""]
         by_split = defaultdict(list)
